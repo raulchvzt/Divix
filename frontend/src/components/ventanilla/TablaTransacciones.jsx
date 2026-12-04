@@ -25,6 +25,13 @@ function Etiqueta({ tipo }) {
 
 const columnas = ['ID / Hora', 'Operación', 'Divisa', 'Monto', 'Tipo de cambio', 'Total MXN', 'Cajero']
 
+// Las de hoy solo con la hora; las de otros días también con la fecha ("2 dic · 17:59").
+const cuando = (fechaHora, hora) => {
+  const f = new Date(fechaHora)
+  if (f.toDateString() === new Date().toDateString()) return hora
+  return `${f.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', '')} · ${hora}`
+}
+
 export default function TablaTransacciones({ version = 0, caja = null, onModificada }) {
   const [busqueda, setBusqueda] = useState('')
   const [editando, setEditando] = useState(null)
@@ -87,7 +94,7 @@ export default function TablaTransacciones({ version = 0, caja = null, onModific
                 <p className="font-semibold">#{t.id}</p>
                 <p className="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
                   <Clock size={14} />
-                  {t.hora}
+                  {cuando(t.fechaHora, t.hora)}
                 </p>
               </td>
               <td className="px-6 py-5">
