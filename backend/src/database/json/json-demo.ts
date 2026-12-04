@@ -8,7 +8,7 @@ import { Registro, tablaJson } from './json-tabla';
  * vacía, así que nunca se mezclan con datos reales.
  *
  * No crea nada más: usa las monedas, tipos de cambio, usuarios y clientes que
- * ya existen. Genera ~2 años hacia atrás desde hoy, de lunes a sábado, de
+ * ya existen. Genera ~2 años hacia atrás, hasta AYER, de lunes a sábado, de
  * 9:00 a 18:00, con TEMPORADAS realistas (más dólares en vacaciones de verano
  * y diciembre, euro en Semana Santa y verano, remesas en mayo y diciembre…) y
  * un crecimiento leve del negocio, para que el pronóstico de demanda tenga de
@@ -177,7 +177,8 @@ export async function sembrarOperacionesDemo(log: Logger) {
   const ajusteTasa = (diasAtras: number) =>
     1 - 0.04 * Math.sin(diasAtras / 150) - 0.015 * Math.sin(diasAtras / 37);
 
-  for (let dias = DIAS - 1; dias >= 0; dias--) {
+  // Hasta ayer: así el "Resumen de hoy" arranca vacío y solo muestra lo que se opere en la demo.
+  for (let dias = DIAS; dias >= 1; dias--) {
     const dia = fecha(dias, 12);
     const diaSemana = dia.getDay();
     if (diaSemana === 0) continue; // domingo cerrado
