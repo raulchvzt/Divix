@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import { X, AlertTriangle } from 'lucide-react'
 import { modificarOperacion } from '../../api/operaciones'
+import { obtenerDivisas } from '../../api/divisas'
+import { useCarga } from '../../api/useCarga'
 import { dinero } from '../../utils/formato'
 import InputNumero from '../InputNumero'
 import SelectorBilletes from '../SelectorBilletes'
@@ -21,6 +23,16 @@ export default function ModificarOperacion({ operacion: t, caja, onCerrar, onGua
   const [billetes, setBilletes] = useState(billetesVacios)
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
+  const [confirmado, setConfirmado] = useState(false)
+  const { datos: divisas } = useCarga(obtenerDivisas)
+
+  // Tipo de cambio vigente de esta divisa para este tipo de operación.
+  const divisa = divisas?.find((d) => d.codigo === t.divisa)
+  const vigente = divisa ? (t.tipo === 'compra' ? divisa.compra : divisa.venta) : null
+  const cambioTasa = Number(tasa) !== t.tasa
+  const diferenciaPct = vigente && Number(tasa) > 0 ? ((Number(tasa) - vigente) / vigente) * 100 : 0
+  // Más de 10% de diferencia suele ser un error de captura: se pide confirmar.
+  const pideConfirmar = cambioTasa && Math.abs(diferenciaPct) > 10
 
   const esUsd = t.divisa === 'USD'
   const modo = t.tipo === 'venta' ? 'entregar' : 'recibir'
@@ -43,6 +55,7 @@ export default function ModificarOperacion({ operacion: t, caja, onCerrar, onGua
     if (esUsd && cambioMonto && !billetesValidos(monto, modo, disponibles, billetes)) {
       return setError('Revisa los billetes: deben sumar el monto y no puedes entregar más de los que hay en caja.')
     }
+    if (pideConfirmar && !confirmado) return setConfirmado(true)
     setGuardando(true)
     try {
       await modificarOperacion(t.id, {
@@ -50,6 +63,7 @@ export default function ModificarOperacion({ operacion: t, caja, onCerrar, onGua
         monto,
         // Si el monto no cambió se conservan los billetes originales.
         billetes: esUsd ? (cambioMonto ? billetes : t.billetes) : undefined,
+        confirmarDiferencia: pideConfirmar && confirmado,
       })
       onGuardada()
     } catch (e) {
@@ -77,7 +91,15 @@ export default function ModificarOperacion({ operacion: t, caja, onCerrar, onGua
         <div className="grid grid-cols-2 gap-4">
           <label className="text-sm font-semibold">
             Tipo de cambio
-            <InputNumero decimales={4} value={tasa} onChange={(e) => setTasa(e.target.value)} className={`${campo} mt-2 text-right`} />
+            <InputNumero
+              decimales={4}
+              value={tasa}
+              onChange={(e) => {
+                setTasa(e.target.value)
+                setConfirmado(false)
+              }}
+              className={`${campo} mt-2 text-right`}
+            />
           </label>
           <label className="text-sm font-semibold">
             Monto en {t.divisa}
@@ -104,6 +126,17 @@ export default function ModificarOperacion({ operacion: t, caja, onCerrar, onGua
           <p className="text-xs text-slate-500 mt-1">Antes: {dinero(t.total)} MXN</p>
         </div>
 
+        {pideConfirmar && (
+          <p className={`mt-4 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${confirmado ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'}`}>
+            <AlertTriangle size={18} className="shrink-0 mt-0.5" />
+            <span>
+              Este tipo de cambio está <b>{Math.abs(diferenciaPct).toFixed(1)}% {diferenciaPct > 0 ? 'arriba' : 'abajo'}</b> del
+              vigente ({dinero(vigente)}).{' '}
+              {confirmado ? 'Revisa que sea correcto y vuelve a presionar para guardarlo.' : '¿Es correcto?'}
+            </span>
+          </p>
+        )}
+
         {error && <p className="mt-4 text-sm font-medium text-red-600">{error}</p>}
 
         <div className="mt-6 flex justify-end gap-3">
@@ -115,7 +148,7 @@ export default function ModificarOperacion({ operacion: t, caja, onCerrar, onGua
             disabled={guardando}
             className="rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 px-5 py-3 text-sm font-semibold text-white"
           >
-            {guardando ? 'Guardando…' : 'Guardar cambios'}
+            {guardando ? 'Guardando…' : pideConfirmar && confirmado ? 'Sí, guardar de todos modos' : 'Guardar cambios'}
           </button>
         </div>
       </div>

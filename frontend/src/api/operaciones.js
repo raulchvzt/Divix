@@ -15,6 +15,7 @@ const normalizar = (o) => {
     idUsuario: o.usuario?.id,
     fechaHora: o.fechaHora,
     billetes: o.billetes ?? null,
+    historial: o.historialCambios ?? [],
   }
 }
 
@@ -40,10 +41,15 @@ export const registrarOperacion = ({ idCliente, idMoneda, tipo, monto, billetes 
   })
 
 /** Corrige tipo de cambio y cantidad de una operación del turno abierto (solo administrador). */
-export const modificarOperacion = (id, { tasa, monto, billetes }) =>
+export const modificarOperacion = (id, { tasa, monto, billetes, confirmarDiferencia }) =>
   api(`/operaciones/${id}`, {
     method: 'PATCH',
-    body: { tipoCambioAplicado: String(tasa), cantidadDivisa: String(monto), ...(billetes ? { billetes } : {}) },
+    body: {
+      tipoCambioAplicado: String(tasa),
+      cantidadDivisa: String(monto),
+      ...(billetes ? { billetes } : {}),
+      ...(confirmarDiferencia ? { confirmarDiferencia: true } : {}),
+    },
   })
 
 /** Corte abierto del usuario, o null si no hay (o su rol no tiene caja). */
