@@ -68,7 +68,11 @@ export class OperacionesController {
   // Corregir tipo de cambio y cantidad de una operación del turno abierto.
   @Roles('administrador')
   @Patch(':id')
-  modificar(@Param('id', ParseIntPipe) id: number, @Body() dto: ModificarOperacionDto) {
-    return this.operacionesService.modificar(id, dto);
+  modificar(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ModificarOperacionDto,
+    @CurrentUser() usuario: { sub: number; usuario: string },
+  ) {
+    return this.operacionesService.modificar(id, dto, usuario);
   }
 }

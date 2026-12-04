@@ -11,6 +11,9 @@ import { CorteCaja } from '../entities/corte-caja.entity';
 import { MONEDA_BILLETES, inventarioBilletes, validarBilletes, verificarDisponibles } from '../common/billetes';
 import { MXN, saldosEsperados } from '../common/saldos-caja';
 
+/** Al corregir una operación, una diferencia mayor contra el precio vigente pide confirmación. */
+const DIFERENCIA_MAXIMA_PCT = 10;
+
 @Injectable()
 export class OperacionesService {
   constructor(
@@ -89,6 +92,11 @@ export class OperacionesService {
    */
   async crear(dto: CrearOperacionDto, idUsuario: number) {
     const tipoCambioVigente = await this.tiposCambioService.actualPorMoneda(dto.idMoneda);
+    if (!tipoCambioVigente.moneda?.activo) {
+      throw new BadRequestException(
+        `La divisa ${tipoCambioVigente.moneda?.codigo ?? ''} está desactivada; actívala en Configuración para operarla`,
+      );
+    }
 
     const tasa =
       dto.tipoOperacion === TipoOperacion.COMPRA
@@ -159,7 +167,7 @@ export class OperacionesService {
    * Solo se permite si la operación es del turno abierto de su cajero, para no
    * alterar cortes ya cerrados. Se recalcula el importe y se vuelve a validar la caja.
    */
-  async modificar(id: number, dto: ModificarOperacionDto) {
+  async modificar(id: number, dto: ModificarOperacionDto, quien: { sub: number; usuario: string }) {
     const op = await this.obtenerPorId(id);
     const idDueno = op.usuario?.id;
     const caja = idDueno ? await this.cajaAbierta(idDueno, op.id) : null;
@@ -173,6 +181,22 @@ export class OperacionesService {
     if (tasa.lte(0)) throw new BadRequestException('El tipo de cambio debe ser mayor a cero');
     const importeTotal = cantidad.mul(tasa);
     const codigo = op.moneda?.codigo?.toUpperCase() ?? '';
+
+    // Un tipo de cambio nuevo muy distinto al vigente suele ser un error de captura:
+    // se pide confirmarlo explícitamente. Si no se tocó el tipo de cambio, no se revisa.
+    const cambioTasa = !tasa.eq(op.tipoCambioAplicado);
+    const vigente = await this.tiposCambioService.actualPorMoneda(op.moneda.id);
+    const referencia = new Decimal(
+      op.tipoOperacion === TipoOperacion.COMPRA ? vigente.tipoCambioCompra : vigente.tipoCambioVenta,
+    );
+    if (cambioTasa && referencia.gt(0) && !dto.confirmarDiferencia) {
+      const diferencia = tasa.minus(referencia).div(referencia).mul(100);
+      if (diferencia.abs().gt(DIFERENCIA_MAXIMA_PCT)) {
+        throw new BadRequestException(
+          `El tipo de cambio $${tasa.toFixed(4)} está ${diferencia.abs().toFixed(1)}% ${diferencia.gt(0) ? 'arriba' : 'abajo'} del vigente ($${referencia.toFixed(4)}). Confirma si es correcto.`,
+        );
+      }
+    }
 
     const fmt = (v: Decimal) => v.toNumber().toLocaleString('en-US', { maximumFractionDigits: 2 });
     if (op.tipoOperacion === TipoOperacion.VENTA) {
@@ -206,10 +230,30 @@ export class OperacionesService {
       }
     }
 
+    const anterior = {
+      cantidadDivisa: op.cantidadDivisa,
+      tipoCambioAplicado: op.tipoCambioAplicado,
+      importeTotal: op.importeTotal,
+    };
     op.cantidadDivisa = cantidad.toFixed(4);
     op.tipoCambioAplicado = tasa.toFixed(4);
     op.importeTotal = importeTotal.toFixed(4);
     op.billetes = billetes;
+    // Bitácora: queda quién corrigió, cuándo y qué valores tenía antes.
+    op.historialCambios = [
+      ...(op.historialCambios ?? []),
+      {
+        fecha: new Date().toISOString(),
+        idUsuario: quien.sub,
+        usuario: quien.usuario,
+        anterior,
+        nuevo: {
+          cantidadDivisa: op.cantidadDivisa,
+          tipoCambioAplicado: op.tipoCambioAplicado,
+          importeTotal: op.importeTotal,
+        },
+      },
+    ];
     return this.operacionesRepo.save(op);
   }
 

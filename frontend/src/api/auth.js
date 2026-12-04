@@ -28,6 +28,9 @@ export async function iniciarSesion(usuario, contrasena) {
 }
 
 export function cerrarSesion() {
+  // Avisa al servidor para invalidar la sesión (sin esperar: salir siempre funciona).
+  const refreshToken = localStorage.getItem('divix_refresh')
+  if (refreshToken) api('/auth/logout', { method: 'POST', body: { refreshToken }, auth: false }).catch(() => {})
   borrarToken()
   localStorage.removeItem(CLAVE_USUARIO)
 }

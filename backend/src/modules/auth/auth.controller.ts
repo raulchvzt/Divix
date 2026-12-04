@@ -1,8 +1,7 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from '../../services/auth.service';
 import { LoginDto } from '../../dto/auth/login.dto';
 import { RefreshDto } from '../../dto/auth/refresh.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -19,12 +18,9 @@ export class AuthController {
     return this.authService.refresh(dto.refreshToken);
   }
 
-  @UseGuards(AuthGuard)
+  // Recibe el refresh token (no el de acceso), así funciona aunque el de acceso ya haya vencido.
   @Post('logout')
-  logout() {
-    // El JWT es stateless: "cerrar sesión" aquí es responsabilidad del
-    // cliente (borrar el token). Si más adelante necesitas invalidar
-    // tokens activamente, se agrega una blacklist (ej. en Redis).
-    return { mensaje: 'Sesión cerrada' };
+  logout(@Body() dto: RefreshDto) {
+    return this.authService.logout(dto.refreshToken);
   }
 }

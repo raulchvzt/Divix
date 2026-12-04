@@ -21,6 +21,15 @@ export enum TipoOperacion {
 // importe_total y tipo_cambio_aplicado son SNAPSHOT histórico: se calculan
 // una sola vez al crear el registro (en el service), nunca se recalculan
 // ni se aceptan directamente desde el cliente/frontend.
+/** Una corrección de la operación (ver OperacionesService.modificar). */
+export type CambioOperacion = {
+  fecha: string;
+  idUsuario: number;
+  usuario: string;
+  anterior: { cantidadDivisa: string; tipoCambioAplicado: string; importeTotal: string };
+  nuevo: { cantidadDivisa: string; tipoCambioAplicado: string; importeTotal: string };
+};
+
 @Entity('Operaciones')
 @Index(['fechaHora'])
 @Index(['cliente'])
@@ -59,6 +68,11 @@ export class Operacion {
   // Solo USD: billetes por denominación que entraron o salieron { "100": 4, "50": 2 }.
   @Column({ type: 'json', nullable: true })
   billetes: Record<string, number> | null;
+
+  // Correcciones hechas por el administrador, de la más antigua a la más reciente:
+  // quién, cuándo y los valores de antes y después. null si nunca se modificó.
+  @Column({ name: 'historial_cambios', type: 'json', nullable: true })
+  historialCambios: CambioOperacion[] | null;
 
   @CreateDateColumn({ name: 'fecha_hora' })
   fechaHora: Date;

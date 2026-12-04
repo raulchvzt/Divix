@@ -53,7 +53,10 @@ export class AuthService {
     const base = { sub: usuario.id, usuario: usuario.usuario, rol: usuario.rol.nombreRol };
     return {
       accessToken: this.jwtService.sign({ ...base, tipo: 'acceso' }, { expiresIn: VIDA_ACCESO }),
-      refreshToken: this.jwtService.sign({ ...base, tipo: 'refresco' }, { expiresIn: VIDA_REFRESCO }),
+      refreshToken: this.jwtService.sign(
+        { ...base, tipo: 'refresco', ver: usuario.versionSesion ?? 0 },
+        { expiresIn: VIDA_REFRESCO },
+      ),
     };
   }
 
@@ -62,7 +65,7 @@ export class AuthService {
    * un cambio de rol o una desactivación se aplican en la siguiente renovación.
    */
   async refresh(refreshToken: string) {
-    let payload: { sub: number; tipo?: string };
+    let payload: { sub: number; tipo?: string; ver?: number };
     try {
       payload = this.jwtService.verify(refreshToken);
     } catch {
@@ -79,6 +82,32 @@ export class AuthService {
     if (!usuario) {
       throw new UnauthorizedException('Usuario no válido');
     }
+    // Se cerró sesión después de emitir este token: ya no renueva.
+    if ((payload.ver ?? 0) !== (usuario.versionSesion ?? 0)) {
+      throw new UnauthorizedException('La sesión se cerró');
+    }
     return this.emitirTokens(usuario);
+  }
+
+  /**
+   * Cierra la sesión: invalida los refresh tokens del usuario. El access token
+   * vigente vence solo (dura 15 minutos) y el navegador lo borra al salir.
+   * Un token inválido o vencido no tiene nada que cerrar.
+   */
+  async logout(refreshToken: string) {
+    let payload: { sub: number; tipo?: string; ver?: number };
+    try {
+      payload = this.jwtService.verify(refreshToken);
+    } catch {
+      return { mensaje: 'Sesión cerrada' };
+    }
+    const usuario =
+      payload.tipo === 'refresco' ? await this.usuariosRepo.findOne({ where: { id: payload.sub } }) : null;
+    // Solo cuenta si es de la sesión vigente (no se puede "cerrar" con un token viejo).
+    if (usuario && (payload.ver ?? 0) === (usuario.versionSesion ?? 0)) {
+      usuario.versionSesion = (usuario.versionSesion ?? 0) + 1;
+      await this.usuariosRepo.save(usuario);
+    }
+    return { mensaje: 'Sesión cerrada' };
   }
 }

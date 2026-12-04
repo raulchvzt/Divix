@@ -45,6 +45,10 @@ export class Usuario {
   @Column({ type: 'mediumtext', nullable: true, select: false })
   foto: string | null;
 
+  // Sube en 1 al cerrar sesión: los refresh tokens emitidos antes dejan de servir.
+  @Column({ name: 'version_sesion', type: 'int', default: 0 })
+  versionSesion: number;
+
   @ManyToOne(() => Rol, (rol) => rol.usuarios)
   @JoinColumn({ name: 'id_rol' })
   rol: Relation<Rol>;

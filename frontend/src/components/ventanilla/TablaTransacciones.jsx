@@ -5,6 +5,7 @@ import { useCarga } from '../../api/useCarga'
 import { dinero } from '../../utils/formato'
 import Bandera from '../Bandera'
 import ModificarOperacion from './ModificarOperacion'
+import EtiquetaModificada from '../EtiquetaModificada'
 import { obtenerUsuario } from '../../api/auth'
 
 function Etiqueta({ tipo }) {
@@ -91,6 +92,7 @@ export default function TablaTransacciones({ version = 0, caja = null, onModific
               </td>
               <td className="px-6 py-5">
                 <Etiqueta tipo={t.tipo} />
+                <EtiquetaModificada historial={t.historial} divisa={t.divisa} />
               </td>
               <td className="px-6 py-5 font-bold">
                   <span className="inline-flex items-center gap-2">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Search, ArrowUpRight, ArrowDownLeft, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { listarOperaciones } from '../api/operaciones'
+import EtiquetaModificada from '../components/EtiquetaModificada'
 import { useCarga } from '../api/useCarga'
 import { dinero } from '../utils/formato'
 import Bandera from '../components/Bandera'
@@ -164,6 +165,7 @@ export default function Operaciones() {
                 </td>
                 <td className="px-6 py-4">
                   <Etiqueta tipo={o.tipo} />
+                  <EtiquetaModificada historial={o.historial} divisa={o.divisa} />
                 </td>
                 <td className="px-6 py-4 font-bold">
                   <span className="inline-flex items-center gap-2">
