@@ -243,14 +243,24 @@ export default function OperacionRapida({ onRegistrada, caja, cajaCargando, bill
                 </div>
               </div>
               {tasaCambiada && (
-                <button
-                  type="button"
-                  onClick={guardarTasa}
-                  disabled={guardandoTasa}
-                  className="rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-3"
-                >
-                  {guardandoTasa ? 'Guardando…' : 'Guardar'}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setTasaNueva(null)}
+                    disabled={guardandoTasa}
+                    className="rounded-xl border border-line bg-white hover:bg-slate-50 text-sm font-semibold px-4 py-3"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={guardarTasa}
+                    disabled={guardandoTasa}
+                    className="rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-sm font-semibold px-4 py-3"
+                  >
+                    {guardandoTasa ? 'Guardando…' : 'Guardar'}
+                  </button>
+                </>
               )}
             </div>
           ) : (
@@ -258,6 +268,11 @@ export default function OperacionRapida({ onRegistrada, caja, cajaCargando, bill
               <span className="text-slate-500">1 {divisa?.codigo} =</span>
               <span className="font-semibold">{dinero(tasa)} MXN</span>
             </div>
+          )}
+          {tasaCambiada && (
+            <p className="mt-1.5 text-xs font-medium text-amber-700">
+              Guarda o cancela el nuevo tipo de cambio para poder registrar la operación.
+            </p>
           )}
         </div>
 
@@ -287,7 +302,7 @@ export default function OperacionRapida({ onRegistrada, caja, cajaCargando, bill
         </div>
         <button
           onClick={registrar}
-          disabled={enviando || sinCaja || !!faltaSaldo}
+          disabled={enviando || sinCaja || !!faltaSaldo || tasaCambiada}
           className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-600 text-white text-sm font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-brand-600/30 transition-colors"
         >
           <Plus size={20} />
