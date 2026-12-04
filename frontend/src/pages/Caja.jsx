@@ -3,6 +3,7 @@ import { Wallet, Vault, ArrowRightLeft, Check, Printer } from 'lucide-react'
 import { dinero } from '../utils/formato'
 import { imprimirCorte } from '../utils/imprimirCorte'
 import { useCarga } from '../api/useCarga'
+import { obtenerDivisas } from '../api/divisas'
 import { avisarCambioCaja } from '../hooks/useEstadoCaja'
 import InputNumero from '../components/InputNumero'
 import SelectorBilletes from '../components/SelectorBilletes'
@@ -15,11 +16,27 @@ import {
   registrarMovimiento,
 } from '../api/caja'
 
-const monedas = ['MXN', 'USD', 'CAD', 'CHF', 'GBP', 'EUR']
 const denominaciones = [100, 50, 20, 10, 5, 2, 1]
-const vacio = () => Object.fromEntries(monedas.map((moneda) => [moneda, '']))
+const vacio = () => ({})
 const cantidadesVacias = () => Object.fromEntries(denominaciones.map((valor) => [valor, '']))
 const num = (valor) => Number(valor ?? 0)
+
+/**
+ * Monedas que maneja la caja: pesos, dólares y las divisas activas de Configuración.
+ * También las que todavía tengan saldo aunque ya se hayan desactivado, para que
+ * se sigan contando en el corte y no se pierdan del inventario.
+ */
+function listaMonedas(divisas, activo, ultimo) {
+  const codigos = ['MXN', 'USD']
+  const agregar = (codigo) => {
+    const c = String(codigo ?? '').toUpperCase()
+    if (/^[A-Z]{3}$/.test(c) && !codigos.includes(c)) codigos.push(c)
+  }
+  for (const d of divisas ?? []) agregar(d.codigo)
+  for (const [c, v] of Object.entries(activo?.esperados ?? {})) if (c !== 'reserva' && num(v) !== 0) agregar(c)
+  for (const [c, v] of Object.entries(ultimo?.saldosFinales ?? {})) if (num(v) !== 0) agregar(c)
+  return codigos
+}
 const importe = (valor) => Math.round(Number(valor) * 100) / 100
 const fechaCorta = (f) => new Date(f).toLocaleDateString('es-MX')
 const hora = (f) => new Date(f).toLocaleTimeString('es-MX')
@@ -44,6 +61,8 @@ export default function Caja() {
   const [version, setVersion] = useState(0)
   const { datos: corteActivo, error: errorCarga, cargando } = useCarga(obtenerCorteActivo, [version])
   const { datos: ultimo, cargando: cargandoUltimo } = useCarga(obtenerUltimoCierre, [version])
+  const { datos: divisas } = useCarga(obtenerDivisas)
+  const monedas = listaMonedas(divisas, corteActivo, ultimo)
   const [fondos, setFondos] = useState(vacio)
   const [reserva, setReserva] = useState('')
   const [billetes, setBilletes] = useState(cantidadesVacias)
@@ -108,7 +127,7 @@ export default function Caja() {
     const saldosIniciales = Object.fromEntries(
       monedas
         .filter((m) => m !== 'MXN')
-        .map((m) => [m, String(m === 'USD' ? totalUSD(billetes) : importe(fondos[m]))]),
+        .map((m) => [m, String(m === 'USD' ? totalUSD(billetes) : importe(fondos[m] ?? 0))]),
     )
     ejecutar(
       () =>
@@ -172,7 +191,7 @@ export default function Caja() {
     const saldosFinales = Object.fromEntries(
       monedas
         .filter((m) => m !== 'MXN')
-        .map((m) => [m, String(m === 'USD' ? totalUSD(billetes) : importe(contado[m]))]),
+        .map((m) => [m, String(m === 'USD' ? totalUSD(billetes) : importe(contado[m] ?? 0))]),
     )
     const ok = await ejecutar(
       () =>
@@ -248,7 +267,7 @@ export default function Caja() {
         <h2 className="text-lg font-bold">Registrar fondo inicial</h2><p className="mt-1 mb-6 text-sm text-slate-500">Captura el efectivo del cierre anterior. Ingresa 0 cuando no haya existencias.</p>
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="space-y-4"><label className="block text-sm font-medium">Pesos en caja fuerte (MXN)<InputNumero className={`${inputClase} mt-2`} min="0" required placeholder="Ej. 1000000" value={reserva} onChange={(event) => setReserva(event.target.value)} /></label>
-            {monedas.filter((moneda) => moneda !== 'USD').map((moneda) => <label key={moneda} className="block text-sm font-medium">{moneda === 'MXN' ? 'Pesos del cajero (MXN)' : `Saldo ${moneda}`}<InputNumero className={`${inputClase} mt-2`} min="0" required placeholder={moneda === 'MXN' ? 'Ej. 100000' : '0.00'} value={fondos[moneda]} onChange={(event) => setFondos({ ...fondos, [moneda]: event.target.value })} /></label>)}
+            {monedas.filter((moneda) => moneda !== 'USD').map((moneda) => <label key={moneda} className="block text-sm font-medium">{moneda === 'MXN' ? 'Pesos del cajero (MXN)' : `Saldo ${moneda}`}<InputNumero className={`${inputClase} mt-2`} min="0" required placeholder={moneda === 'MXN' ? 'Ej. 100000' : '0.00'} value={fondos[moneda] ?? ''} onChange={(event) => setFondos({ ...fondos, [moneda]: event.target.value })} /></label>)}
             <p className="text-sm font-semibold">Total MXN: {dinero(Number(reserva || 0) + Number(fondos.MXN || 0))}</p>
           </div><div><h3 className="mb-3 font-semibold">Dólares por denominación</h3>{conteoUSD()}</div>
         </div><button className={`${botonClase} mt-6`} type="submit" disabled={enviando}>Guardar fondo y abrir caja</button>
@@ -289,7 +308,7 @@ export default function Caja() {
         {caja.estado === 'abierta' && (corte ? <form onSubmit={cerrar} className="rounded-2xl border border-line bg-white p-6"><h2 className="text-lg font-bold">Conteo de cierre</h2><p className="mt-1 mb-6 text-sm text-slate-500">Cuenta el efectivo real. Diferencia positiva: sobrante; negativa: faltante. Los campos vacíos no se consideran cero.</p><div className="grid gap-8 lg:grid-cols-2"><div className="space-y-4">
           {[...monedas.filter((moneda) => moneda !== 'USD'), 'reserva'].map((moneda) => {
             const esReserva = moneda === 'reserva'
-            const valor = esReserva ? reservaContada : contado[moneda]
+            const valor = esReserva ? reservaContada : (contado[moneda] ?? '')
             const esperado = esReserva ? caja.reserva : caja.saldos[moneda]
             return <label key={moneda} className="block text-sm font-medium">{esReserva ? 'Caja fuerte · MXN' : moneda === 'MXN' ? 'Cajero · MXN' : moneda}<InputNumero className={`${inputClase} mt-2`} min="0" required value={valor} onChange={(event) => esReserva ? setReservaContada(event.target.value) : setContado({ ...contado, [moneda]: event.target.value })} /><span className="mt-1 block text-xs text-slate-500">Esperado: {dinero(esperado)}{valor !== '' && ` · Diferencia: ${dinero(importe(valor) - esperado)}`}</span></label>
           })}
