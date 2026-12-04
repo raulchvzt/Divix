@@ -92,6 +92,11 @@ export class OperacionesService {
    */
   async crear(dto: CrearOperacionDto, idUsuario: number) {
     const tipoCambioVigente = await this.tiposCambioService.actualPorMoneda(dto.idMoneda);
+    if (!tipoCambioVigente.moneda?.activo) {
+      throw new BadRequestException(
+        `La divisa ${tipoCambioVigente.moneda?.codigo ?? ''} está desactivada; actívala en Configuración para operarla`,
+      );
+    }
 
     const tasa =
       dto.tipoOperacion === TipoOperacion.COMPRA
