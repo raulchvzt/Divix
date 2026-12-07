@@ -198,12 +198,18 @@ npm run dev
 | Modo | Cómo | Para qué |
 |---|---|---|
 | **JSON** | `DB_DRIVER=json` | Desarrollo y demos. Guarda todo en `backend/data/` y al arrancar crea los usuarios de prueba, USD y EUR con su tipo de cambio y **2 años de operaciones ficticias** (`SEED_DEMO=false` para no generarlas). Para empezar de cero, borra la carpeta. |
-| **MySQL** | `DB_DRIVER=mysql` y las variables `DB_*` | Producción. Los cambios de estructura están en `backend/sql/` y se ejecutan a mano, en orden de fecha. |
+| **MySQL** | `DB_DRIVER=mysql` y las variables `DB_*` | Producción. Para una base nueva basta con ejecutar `backend/sql/schema.sql`, que crea todas las tablas con el usuario `admin`. Los demás scripts de `backend/sql/` solo sirven para actualizar una base creada antes. Para pasar los datos de la base JSON a MySQL: `node scripts/json-a-sql.js` (dentro de `backend/`). |
 
 ### Opcionales
 
 - **Divix AI:** pon `IA_PROVEEDOR` y la clave de DeepSeek o Anthropic en `backend/.env`. Sin clave, el asistente avisa que no está configurado.
 - **Referencia del mercado:** con `BANXICO_TOKEN` usa el FIX de Banxico. Sin token usa el Banco Central Europeo.
+
+<br/>
+
+### Publicarlo en internet
+
+El frontend y el backend se publican en **Vercel**, con la base en **TiDB Cloud** (compatible con MySQL). La guía paso a paso está en [docs/despliegue-vercel.md](docs/despliegue-vercel.md).
 
 <br/>
 
