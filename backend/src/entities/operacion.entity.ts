@@ -6,6 +6,7 @@ import {
   JoinColumn,
   CreateDateColumn,
   Index,
+  type Relation,
 } from 'typeorm';
 import { Cliente } from './cliente.entity';
 import { Usuario } from './usuario.entity';
@@ -20,6 +21,15 @@ export enum TipoOperacion {
 // importe_total y tipo_cambio_aplicado son SNAPSHOT histórico: se calculan
 // una sola vez al crear el registro (en el service), nunca se recalculan
 // ni se aceptan directamente desde el cliente/frontend.
+/** Una corrección de la operación (ver OperacionesService.modificar). */
+export type CambioOperacion = {
+  fecha: string;
+  idUsuario: number;
+  usuario: string;
+  anterior: { cantidadDivisa: string; tipoCambioAplicado: string; importeTotal: string };
+  nuevo: { cantidadDivisa: string; tipoCambioAplicado: string; importeTotal: string };
+};
+
 @Entity('Operaciones')
 @Index(['fechaHora'])
 @Index(['cliente'])
@@ -29,19 +39,19 @@ export class Operacion {
 
   @ManyToOne(() => Cliente, (cliente) => cliente.operaciones)
   @JoinColumn({ name: 'id_cliente' })
-  cliente: Cliente;
+  cliente: Relation<Cliente>;
 
   @ManyToOne(() => Usuario, (usuario) => usuario.operaciones)
   @JoinColumn({ name: 'id_usuario' })
-  usuario: Usuario;
+  usuario: Relation<Usuario>;
 
   @ManyToOne(() => Moneda, (moneda) => moneda.operaciones)
   @JoinColumn({ name: 'id_moneda' })
-  moneda: Moneda;
+  moneda: Relation<Moneda>;
 
   @ManyToOne(() => TipoCambio, (tc) => tc.operaciones)
   @JoinColumn({ name: 'id_tipo_cambio' })
-  tipoCambio: TipoCambio;
+  tipoCambio: Relation<TipoCambio>;
 
   @Column({ name: 'tipo_operacion', type: 'enum', enum: TipoOperacion })
   tipoOperacion: TipoOperacion;
@@ -58,6 +68,11 @@ export class Operacion {
   // Solo USD: billetes por denominación que entraron o salieron { "100": 4, "50": 2 }.
   @Column({ type: 'json', nullable: true })
   billetes: Record<string, number> | null;
+
+  // Correcciones hechas por el administrador, de la más antigua a la más reciente:
+  // quién, cuándo y los valores de antes y después. null si nunca se modificó.
+  @Column({ name: 'historial_cambios', type: 'json', nullable: true })
+  historialCambios: CambioOperacion[] | null;
 
   @CreateDateColumn({ name: 'fecha_hora' })
   fechaHora: Date;

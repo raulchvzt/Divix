@@ -1,4 +1,5 @@
 import { randomUUID } from 'crypto';
+import { inicioDelDia, finDelDia, inicioDeHaceDias } from '../common/fechas';
 import {
   HttpException,
   Injectable,
@@ -114,8 +115,7 @@ export class AsistenteIaService {
     if (this.enCurso.has(idUsuario)) {
       throw new HttpException('Espera a que termine tu consulta anterior.', 429);
     }
-    const inicioDia = new Date();
-    inicioDia.setHours(0, 0, 0, 0);
+    const inicioDia = inicioDelDia();
     const deHoy = await this.consultasRepo.find({
       where: { usuario: { id: idUsuario }, fechaHora: MoreThanOrEqual(inicioDia) },
     });
@@ -147,11 +147,8 @@ export class AsistenteIaService {
       venta: t.tipoCambioVenta,
     }));
 
-    const inicio = new Date();
-    inicio.setHours(0, 0, 0, 0);
-    inicio.setDate(inicio.getDate() - (DIAS_RESUMEN - 1));
-    const fin = new Date();
-    fin.setHours(23, 59, 59, 999);
+    const inicio = inicioDeHaceDias(DIAS_RESUMEN - 1);
+    const fin = finDelDia();
 
     const operaciones = await this.operacionesService.listar({
       fechaInicio: inicio,
@@ -231,8 +228,12 @@ export class AsistenteIaService {
   async consultar(dto: ConsultarAsistenteDto, idUsuario: number, rol: string) {
     const variableClave = this.proveedor === 'deepseek' ? 'DEEPSEEK_API_KEY' : 'ANTHROPIC_API_KEY';
     if (!process.env[variableClave]) {
+      // El detalle técnico (qué variable falta) va solo al registro del servidor.
+      this.log.warn(`Divix AI sin configurar: falta ${variableClave} en el .env del backend.`);
       throw new ServiceUnavailableException(
-        'El asistente no está configurado (falta DEEPSEEK_API_KEY o ANTHROPIC_API_KEY en el servidor).',
+        rol === 'administrador'
+          ? 'Divix AI todavía no está configurado: falta la clave del servicio de IA en el servidor.'
+          : 'Divix AI no está disponible por ahora. Avisa al administrador.',
       );
     }
     await this.validarLimites(idUsuario);
@@ -272,16 +273,16 @@ export class AsistenteIaService {
       } catch (error) {
         const estado = (error as { status?: number }).status;
         const nombre = this.proveedor === 'deepseek' ? 'DeepSeek' : 'Anthropic';
-        const variable = this.proveedor === 'deepseek' ? 'DEEPSEEK' : 'ANTHROPIC';
         this.log.error(`Falló la llamada a la API de ${nombre} (${estado ?? 'sin respuesta'}): ${(error as Error).message}`);
-        // El detalle de configuración solo se muestra al administrador.
+        // Al administrador se le explica la causa en palabras sencillas; los
+        // nombres de variables y el detalle técnico quedan solo en el registro.
         const causa =
           estado === 401
-            ? `La clave ${variable}_API_KEY no es válida. Revísala en el .env.`
+            ? `La clave del servicio de IA (${nombre}) no es válida. Pide que la revisen en el servidor.`
             : estado === 402 || (estado === 400 && /credit/i.test((error as Error).message))
               ? `La cuenta de ${nombre} no tiene saldo. Agrega fondos en su plataforma.`
               : estado === 404 || (estado === 400 && /model/i.test((error as Error).message))
-                ? `El modelo configurado en ${variable}_MODEL no existe.`
+                ? `El modelo de IA configurado en el servidor no existe en ${nombre}.`
                 : estado === 429
                   ? `${nombre} está limitando las peticiones. Espera un momento.`
                   : estado === undefined
@@ -290,7 +291,7 @@ export class AsistenteIaService {
         throw new ServiceUnavailableException(
           rol === 'administrador' && causa
             ? causa
-            : 'El asistente no pudo procesar la consulta. Intenta de nuevo.',
+            : 'Divix AI no pudo responder en este momento. Intenta de nuevo en un rato.',
         );
       }
 

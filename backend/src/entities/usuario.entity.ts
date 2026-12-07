@@ -7,6 +7,7 @@ import {
   OneToMany,
   CreateDateColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 import { Rol } from './rol.entity';
 import { TipoCambio } from './tipo-cambio.entity';
@@ -32,16 +33,25 @@ export class Usuario {
   @Column({ length: 50, unique: true })
   usuario: string;
 
-  @Column({ length: 150, unique: true, nullable: true })
+  @Column({ type: 'varchar', length: 150, unique: true, nullable: true })
   correo: string | null;
 
   // Nunca exponer este campo en respuestas: usar un DTO/serializer que lo excluya.
   @Column({ name: 'contrasena_hash', length: 255, select: false })
   contrasenaHash: string;
 
+  // Foto de perfil como data URL (JPEG pequeño que recorta el navegador).
+  // select: false para no cargarla en listados; se pide solo en el perfil.
+  @Column({ type: 'mediumtext', nullable: true, select: false })
+  foto: string | null;
+
+  // Sube en 1 al cerrar sesión: los refresh tokens emitidos antes dejan de servir.
+  @Column({ name: 'version_sesion', type: 'int', default: 0 })
+  versionSesion: number;
+
   @ManyToOne(() => Rol, (rol) => rol.usuarios)
   @JoinColumn({ name: 'id_rol' })
-  rol: Rol;
+  rol: Relation<Rol>;
 
   @Column({ default: true })
   activo: boolean;

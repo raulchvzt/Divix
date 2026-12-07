@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Moneda } from '../entities/moneda.entity';
@@ -24,10 +24,14 @@ export class MonedasService {
   }
 
   async crear(dto: CrearMonedaDto) {
+    // MXN es la moneda nacional: la caja ya la maneja como pesos y no puede ser una divisa.
+    if (dto.codigo.toUpperCase() === 'MXN') {
+      throw new BadRequestException('MXN es la moneda nacional: ya se maneja como pesos en la caja');
+    }
     const existente = await this.monedasRepo.findOne({ where: { codigo: dto.codigo.toUpperCase() } });
     if (existente) throw new ConflictException('Ya existe una moneda con ese código');
     const codigo = dto.codigo.toUpperCase();
-    const moneda = this.monedasRepo.create({ ...dto, codigo, simbolo: dto.simbolo ?? codigo });
+    const moneda = this.monedasRepo.create({ codigo, nombre: dto.nombre, simbolo: dto.simbolo ?? codigo });
     return this.monedasRepo.save(moneda);
   }
 

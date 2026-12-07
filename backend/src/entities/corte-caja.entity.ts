@@ -5,6 +5,7 @@ import {
   ManyToOne,
   JoinColumn,
   OneToMany,
+  type Relation,
 } from 'typeorm';
 import { Usuario } from './usuario.entity';
 import { MovimientoCaja } from './movimiento-caja.entity';
@@ -19,7 +20,7 @@ export class CorteCaja {
 
   @ManyToOne(() => Usuario, (usuario) => usuario.cortesCaja)
   @JoinColumn({ name: 'id_usuario' })
-  usuario: Usuario;
+  usuario: Relation<Usuario>;
 
   @Column({ name: 'fecha_apertura', type: 'datetime' })
   fechaApertura: Date;
@@ -72,6 +73,15 @@ export class CorteCaja {
 
   @Column({ name: 'diferencias_billetes', type: 'json', nullable: true })
   diferenciasBilletes: Record<string, number> | null;
+
+  // Explicación del cajero cuando el corte cierra con faltante o sobrante (RN-09).
+  @Column({ type: 'text', nullable: true })
+  observaciones: string | null;
+
+  // Costo promedio ponderado por divisa al cerrar { USD: '17.4000', ... }.
+  // Es el costo con el que arranca el siguiente corte.
+  @Column({ name: 'costos_finales', type: 'json', nullable: true })
+  costosFinales: Record<string, string> | null;
 
   @OneToMany(() => MovimientoCaja, (mov) => mov.corte)
   movimientos: MovimientoCaja[];

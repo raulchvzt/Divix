@@ -9,13 +9,17 @@ import { dinero } from '../utils/formato'
 import TablaTransacciones from '../components/ventanilla/TablaTransacciones'
 import { resumenDia, corteActivo } from '../api/operaciones'
 import { useCarga } from '../api/useCarga'
+import { avisarCambioCaja } from '../hooks/useEstadoCaja'
 
 export default function Ventanilla() {
   const navigate = useNavigate()
   const [version, setVersion] = useState(0)
   const { datos: resumen } = useCarga(resumenDia, [version])
-  const { datos: corte } = useCarga(corteActivo, [version])
-  const recargar = () => setVersion((v) => v + 1)
+  const { datos: corte, cargando: cargandoCorte } = useCarga(corteActivo, [version])
+  const recargar = () => {
+    setVersion((v) => v + 1)
+    avisarCambioCaja()
+  }
 
   return (
     <div>
@@ -58,11 +62,16 @@ export default function Ventanilla() {
 
       {/* Operación rápida (a la derecha irá el panel de Divix AI) */}
            {/* Operación rápida + panel de IA */}
-      <OperacionRapida onRegistrada={recargar} billetesCaja={corte?.billetes ?? null} />
+      <OperacionRapida
+        onRegistrada={recargar}
+        caja={corte ?? null}
+        cajaCargando={cargandoCorte}
+        billetesCaja={corte?.billetes ?? null}
+      />
 
       {/* Últimas transacciones */}
       <div className="mt-6">
-        <TablaTransacciones version={version} />
+        <TablaTransacciones version={version} caja={corte ?? null} onModificada={recargar} />
       </div>
 
     </div>
