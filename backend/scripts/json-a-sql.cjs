@@ -4,7 +4,7 @@
  * para cargarlo en MySQL, conservando los mismos id.
  *
  * Uso (desde la carpeta backend):
- *   node scripts/json-a-sql.js
+ *   node scripts/json-a-sql.cjs
  *   mysql -u root -p divix < data/datos-json.sql
  *
  * Antes hay que haber ejecutado sql/schema.sql. El script:
@@ -97,7 +97,7 @@ const filas = (tabla, columnas, lista, mapa, actualizar) => {
   }
 };
 
-w('-- Generado por scripts/json-a-sql.js a partir de backend/data/*.json');
+w('-- Generado por scripts/json-a-sql.cjs a partir de backend/data/*.json');
 w('-- Se ejecuta DESPUÉS de sql/schema.sql.  Fechas en la hora local de quien generó el archivo.');
 w('SET NAMES utf8mb4;');
 w('START TRANSACTION;');

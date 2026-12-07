@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Param, Patch, Post, ParseIntPipe, UseGuards } from '@nestjs/common';
-import { RolesService } from '../../services/roles.service';
-import { CrearRolDto } from '../../dto/roles/crear-rol.dto';
-import { ActualizarRolDto } from '../../dto/roles/actualizar-rol.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesService } from '../../services/roles.service.js';
+import { CrearRolDto } from '../../dto/roles/crear-rol.dto.js';
+import { ActualizarRolDto } from '../../dto/roles/actualizar-rol.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Roles('administrador')

@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from '../../database/database.module';
-import { MovimientoCaja } from '../../entities/movimiento-caja.entity';
-import { MovimientosCajaService } from '../../services/movimientos-caja.service';
-import { MovimientosCajaController } from './movimientos-caja.controller';
+import { DatabaseModule } from '../../database/database.module.js';
+import { MovimientoCaja } from '../../entities/movimiento-caja.entity.js';
+import { MovimientosCajaService } from '../../services/movimientos-caja.service.js';
+import { MovimientosCajaController } from './movimientos-caja.controller.js';
 
 @Module({
   imports: [DatabaseModule.forFeature([MovimientoCaja])],

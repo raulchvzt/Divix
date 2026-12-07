@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from '../../database/database.module';
-import { Cliente } from '../../entities/cliente.entity';
-import { Operacion } from '../../entities/operacion.entity';
-import { ClientesService } from '../../services/clientes.service';
-import { ClientesController } from './clientes.controller';
+import { DatabaseModule } from '../../database/database.module.js';
+import { Cliente } from '../../entities/cliente.entity.js';
+import { Operacion } from '../../entities/operacion.entity.js';
+import { ClientesService } from '../../services/clientes.service.js';
+import { ClientesController } from './clientes.controller.js';
 
 @Module({
   imports: [DatabaseModule.forFeature([Cliente]), DatabaseModule.forFeature([Operacion])],

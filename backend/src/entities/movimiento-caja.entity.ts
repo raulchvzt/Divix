@@ -7,8 +7,8 @@ import {
   CreateDateColumn,
   type Relation,
 } from 'typeorm';
-import { CorteCaja } from './corte-caja.entity';
-import { Usuario } from './usuario.entity';
+import { CorteCaja } from './corte-caja.entity.js';
+import { Usuario } from './usuario.entity.js';
 
 export enum TipoMovimiento {
   ENTRADA = 'entrada',

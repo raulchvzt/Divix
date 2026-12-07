@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import Decimal from 'decimal.js';
-import { MovimientoCaja, TipoMovimiento } from '../entities/movimiento-caja.entity';
+import { Decimal } from 'decimal.js';
+import { MovimientoCaja, TipoMovimiento } from '../entities/movimiento-caja.entity.js';
 
 @Injectable()
 export class MovimientosCajaService {

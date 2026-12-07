@@ -9,11 +9,11 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
-import { Usuario } from '../entities/usuario.entity';
-import { CrearUsuarioDto } from '../dto/usuarios/crear-usuario.dto';
-import { ActualizarUsuarioDto } from '../dto/usuarios/actualizar-usuario.dto';
-import { CambiarPasswordDto } from '../dto/usuarios/cambiar-password.dto';
-import { ActualizarPerfilDto } from '../dto/usuarios/actualizar-perfil.dto';
+import { Usuario } from '../entities/usuario.entity.js';
+import { CrearUsuarioDto } from '../dto/usuarios/crear-usuario.dto.js';
+import { ActualizarUsuarioDto } from '../dto/usuarios/actualizar-usuario.dto.js';
+import { CambiarPasswordDto } from '../dto/usuarios/cambiar-password.dto.js';
+import { ActualizarPerfilDto } from '../dto/usuarios/actualizar-perfil.dto.js';
 
 const RONDAS_SALT = 10;
 

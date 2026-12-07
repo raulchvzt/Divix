@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { ROLES_KEY } from '../decorators/roles.decorator';
+import { ROLES_KEY } from '../decorators/roles.decorator.js';
 
 /**
  * Debe usarse SIEMPRE después de AuthGuard (@UseGuards(AuthGuard, RolesGuard)),

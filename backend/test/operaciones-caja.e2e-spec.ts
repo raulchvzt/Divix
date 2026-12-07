@@ -8,7 +8,7 @@ import {
   http,
   idMoneda,
   iniciarSesion,
-} from './ayudas';
+} from './ayudas.js';
 
 // Tipos de cambio de la base de ejemplo (json-seed.service): USD compra 17.50 / venta 18.20.
 const VENTA_USD = 18.2;

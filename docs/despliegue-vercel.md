@@ -23,8 +23,8 @@ Antes de empezar, une `develop` a `main`: Vercel publica en producción la rama 
    ```bash
    # En tu computadora, con el proyecto corriendo al menos una vez con la base JSON:
    cd backend
-   TZ=UTC node scripts/json-a-sql.js   # genera data/datos-json.sql (Git Bash, Mac o Linux)
-   # En PowerShell:  $env:TZ="UTC"; node scripts/json-a-sql.js
+   TZ=UTC node scripts/json-a-sql.cjs   # genera data/datos-json.sql (Git Bash, Mac o Linux)
+   # En PowerShell:  $env:TZ="UTC"; node scripts/json-a-sql.cjs
    ```
    El `TZ=UTC` es importante porque en la nube el backend y la base trabajan en UTC. Sin él, las horas de la demo saldrían corridas 6 horas.
    Después ejecuta `data/datos-json.sql` en la base `divix`, desde el SQL Editor o con un cliente MySQL.

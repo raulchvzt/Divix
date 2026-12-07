@@ -9,12 +9,12 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
-import { ClientesService } from '../../services/clientes.service';
-import { CrearClienteDto } from '../../dto/clientes/crear-cliente.dto';
-import { ActualizarClienteDto } from '../../dto/clientes/actualizar-cliente.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
+import { ClientesService } from '../../services/clientes.service.js';
+import { CrearClienteDto } from '../../dto/clientes/crear-cliente.dto.js';
+import { ActualizarClienteDto } from '../../dto/clientes/actualizar-cliente.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('clientes')

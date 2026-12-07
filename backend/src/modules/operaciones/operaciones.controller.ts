@@ -9,13 +9,13 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
-import { OperacionesService } from '../../services/operaciones.service';
-import { CrearOperacionDto } from '../../dto/operaciones/crear-operacion.dto';
-import { ModificarOperacionDto } from '../../dto/operaciones/modificar-operacion.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { OperacionesService } from '../../services/operaciones.service.js';
+import { CrearOperacionDto } from '../../dto/operaciones/crear-operacion.dto.js';
+import { ModificarOperacionDto } from '../../dto/operaciones/modificar-operacion.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('operaciones')

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { OperacionesService } from './operaciones.service';
+import { OperacionesService } from './operaciones.service.js';
 
 /**
  * PRONÓSTICO DE DEMANDA por divisa: cuántas unidades de cada divisa se espera

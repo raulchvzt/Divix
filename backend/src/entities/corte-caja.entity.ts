@@ -7,8 +7,8 @@ import {
   OneToMany,
   type Relation,
 } from 'typeorm';
-import { Usuario } from './usuario.entity';
-import { MovimientoCaja } from './movimiento-caja.entity';
+import { Usuario } from './usuario.entity.js';
+import { MovimientoCaja } from './movimiento-caja.entity.js';
 
 // total_compras, total_ventas y diferencia_caja son snapshot histórico:
 // se calculan una sola vez al cerrar el corte (en el service) y quedan
