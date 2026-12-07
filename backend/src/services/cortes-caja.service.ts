@@ -7,17 +7,17 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { IsNull, Repository } from 'typeorm';
-import Decimal from 'decimal.js';
-import { CorteCaja } from '../entities/corte-caja.entity';
-import { TipoMovimiento } from '../entities/movimiento-caja.entity';
-import { TipoOperacion } from '../entities/operacion.entity';
-import { AbrirCorteDto } from '../dto/cortes-caja/abrir-corte.dto';
-import { CerrarCorteDto } from '../dto/cortes-caja/cerrar-corte.dto';
-import { CrearMovimientoCajaDto } from '../dto/movimientos-caja/crear-movimiento-caja.dto';
-import { OperacionesService } from './operaciones.service';
-import { MovimientosCajaService } from './movimientos-caja.service';
-import { TiposCambioService } from './tipos-cambio.service';
-import { saldosEsperados } from '../common/saldos-caja';
+import { Decimal } from 'decimal.js';
+import { CorteCaja } from '../entities/corte-caja.entity.js';
+import { TipoMovimiento } from '../entities/movimiento-caja.entity.js';
+import { TipoOperacion } from '../entities/operacion.entity.js';
+import { AbrirCorteDto } from '../dto/cortes-caja/abrir-corte.dto.js';
+import { CerrarCorteDto } from '../dto/cortes-caja/cerrar-corte.dto.js';
+import { CrearMovimientoCajaDto } from '../dto/movimientos-caja/crear-movimiento-caja.dto.js';
+import { OperacionesService } from './operaciones.service.js';
+import { MovimientosCajaService } from './movimientos-caja.service.js';
+import { TiposCambioService } from './tipos-cambio.service.js';
+import { saldosEsperados } from '../common/saldos-caja.js';
 import {
   DENOMINACIONES,
   MONEDA_BILLETES,
@@ -25,7 +25,7 @@ import {
   totalBilletes,
   validarBilletes,
   verificarDisponibles,
-} from '../common/billetes';
+} from '../common/billetes.js';
 
 const MXN = 'MXN';
 const RESERVA = 'reserva';

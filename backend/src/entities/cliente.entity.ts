@@ -6,7 +6,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { Operacion } from './operacion.entity';
+import { Operacion } from './operacion.entity.js';
 
 @Entity('Clientes')
 export class Cliente {

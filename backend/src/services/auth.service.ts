@@ -3,8 +3,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { Usuario } from '../entities/usuario.entity';
-import { LoginDto } from '../dto/auth/login.dto';
+import { Usuario } from '../entities/usuario.entity.js';
+import { LoginDto } from '../dto/auth/login.dto.js';
 
 // Vigencias: el access token es corto; el refresh token mantiene la sesión abierta
 // mientras la persona siga usando el sistema (cada renovación entrega uno nuevo).

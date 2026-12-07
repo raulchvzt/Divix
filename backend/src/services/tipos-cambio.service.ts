@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import Decimal from 'decimal.js';
-import { TipoCambio } from '../entities/tipo-cambio.entity';
-import { Moneda } from '../entities/moneda.entity';
-import { CrearTipoCambioDto } from '../dto/tipos-cambio/crear-tipo-cambio.dto';
+import { Decimal } from 'decimal.js';
+import { TipoCambio } from '../entities/tipo-cambio.entity.js';
+import { Moneda } from '../entities/moneda.entity.js';
+import { CrearTipoCambioDto } from '../dto/tipos-cambio/crear-tipo-cambio.dto.js';
 
 @Injectable()
 export class TiposCambioService {

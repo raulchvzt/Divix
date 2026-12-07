@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { PronosticoDemandaService } from '../../services/pronostico-demanda.service';
-import { PronosticoDemandaController } from './pronostico-demanda.controller';
-import { OperacionesModule } from '../operaciones/operaciones.module';
+import { PronosticoDemandaService } from '../../services/pronostico-demanda.service.js';
+import { PronosticoDemandaController } from './pronostico-demanda.controller.js';
+import { OperacionesModule } from '../operaciones/operaciones.module.js';
 
 @Module({
   imports: [OperacionesModule],

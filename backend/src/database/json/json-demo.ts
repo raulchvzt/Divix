@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common';
-import Decimal from 'decimal.js';
-import { Registro, tablaJson } from './json-tabla';
+import { Decimal } from 'decimal.js';
+import { Registro, tablaJson } from './json-tabla.js';
 
 /**
  * OPERACIONES FICTICIAS para que pantallas como Operaciones y Estadísticas

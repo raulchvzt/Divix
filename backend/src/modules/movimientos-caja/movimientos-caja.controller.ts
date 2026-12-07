@@ -1,9 +1,9 @@
 import { Controller, Get, Param, ParseIntPipe, UseGuards } from '@nestjs/common';
-import { MovimientosCajaService } from '../../services/movimientos-caja.service';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { MovimientosCajaService } from '../../services/movimientos-caja.service.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('movimientos-caja')

@@ -1,5 +1,5 @@
 import { IsString, MinLength, MaxLength, IsEnum, IsOptional, IsUUID } from 'class-validator';
-import { TipoConsulta } from '../../entities/consulta-asistente.entity';
+import { TipoConsulta } from '../../entities/consulta-asistente.entity.js';
 
 export class ConsultarAsistenteDto {
   @IsString()

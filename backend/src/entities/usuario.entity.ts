@@ -9,12 +9,12 @@ import {
   UpdateDateColumn,
   type Relation,
 } from 'typeorm';
-import { Rol } from './rol.entity';
-import { TipoCambio } from './tipo-cambio.entity';
-import { Operacion } from './operacion.entity';
-import { CorteCaja } from './corte-caja.entity';
-import { MovimientoCaja } from './movimiento-caja.entity';
-import { ConsultaAsistente } from './consulta-asistente.entity';
+import { Rol } from './rol.entity.js';
+import { TipoCambio } from './tipo-cambio.entity.js';
+import { Operacion } from './operacion.entity.js';
+import { CorteCaja } from './corte-caja.entity.js';
+import { MovimientoCaja } from './movimiento-caja.entity.js';
+import { ConsultaAsistente } from './consulta-asistente.entity.js';
 
 @Entity('Usuarios')
 export class Usuario {

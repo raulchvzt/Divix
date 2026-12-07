@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Param, Post, ParseIntPipe, UseGuards } from '@nestjs/common';
-import { TiposCambioService } from '../../services/tipos-cambio.service';
-import { CrearTipoCambioDto } from '../../dto/tipos-cambio/crear-tipo-cambio.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { TiposCambioService } from '../../services/tipos-cambio.service.js';
+import { CrearTipoCambioDto } from '../../dto/tipos-cambio/crear-tipo-cambio.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('tipos-cambio')

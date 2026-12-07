@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { TipoCambio } from './tipo-cambio.entity';
-import { Operacion } from './operacion.entity';
+import { TipoCambio } from './tipo-cambio.entity.js';
+import { Operacion } from './operacion.entity.js';
 
 @Entity('Monedas')
 export class Moneda {

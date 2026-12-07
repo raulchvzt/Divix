@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Param, Patch, Post, ParseIntPipe, UseGuards } from '@nestjs/common';
-import { MonedasService } from '../../services/monedas.service';
-import { CrearMonedaDto } from '../../dto/monedas/crear-moneda.dto';
-import { ActualizarMonedaDto } from '../../dto/monedas/actualizar-moneda.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
+import { MonedasService } from '../../services/monedas.service.js';
+import { CrearMonedaDto } from '../../dto/monedas/crear-moneda.dto.js';
+import { ActualizarMonedaDto } from '../../dto/monedas/actualizar-moneda.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('monedas')

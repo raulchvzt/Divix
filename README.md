@@ -198,7 +198,7 @@ npm run dev
 | Modo | Cómo | Para qué |
 |---|---|---|
 | **JSON** | `DB_DRIVER=json` | Desarrollo y demos. Guarda todo en `backend/data/` y al arrancar crea los usuarios de prueba, USD y EUR con su tipo de cambio y **2 años de operaciones ficticias** (`SEED_DEMO=false` para no generarlas). Para empezar de cero, borra la carpeta. |
-| **MySQL** | `DB_DRIVER=mysql` y las variables `DB_*` | Producción. Para una base nueva basta con ejecutar `backend/sql/schema.sql`, que crea todas las tablas con el usuario `admin`. Los demás scripts de `backend/sql/` solo sirven para actualizar una base creada antes. Para pasar los datos de la base JSON a MySQL: `node scripts/json-a-sql.js` (dentro de `backend/`). |
+| **MySQL** | `DB_DRIVER=mysql` y las variables `DB_*` | Producción. Para una base nueva basta con ejecutar `backend/sql/schema.sql`, que crea todas las tablas con el usuario `admin`. Los demás scripts de `backend/sql/` solo sirven para actualizar una base creada antes. Para pasar los datos de la base JSON a MySQL: `node scripts/json-a-sql.cjs` (dentro de `backend/`). |
 
 ### Opcionales
 

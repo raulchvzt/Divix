@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Post, UseGuards, Param } from '@nestjs/common';
-import { AsistenteIaService } from '../../services/asistente-ia.service';
-import { ConsultarAsistenteDto } from '../../dto/asistente-ia/consultar-asistente.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { AsistenteIaService } from '../../services/asistente-ia.service.js';
+import { ConsultarAsistenteDto } from '../../dto/asistente-ia/consultar-asistente.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('asistente-ia')

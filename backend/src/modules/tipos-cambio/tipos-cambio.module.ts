@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from '../../database/database.module';
-import { TipoCambio } from '../../entities/tipo-cambio.entity';
-import { Moneda } from '../../entities/moneda.entity';
-import { TiposCambioService } from '../../services/tipos-cambio.service';
-import { TiposCambioController } from './tipos-cambio.controller';
+import { DatabaseModule } from '../../database/database.module.js';
+import { TipoCambio } from '../../entities/tipo-cambio.entity.js';
+import { Moneda } from '../../entities/moneda.entity.js';
+import { TiposCambioService } from '../../services/tipos-cambio.service.js';
+import { TiposCambioController } from './tipos-cambio.controller.js';
 
 @Module({
   imports: [DatabaseModule.forFeature([TipoCambio, Moneda])],

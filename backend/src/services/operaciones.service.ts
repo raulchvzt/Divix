@@ -1,16 +1,16 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between, MoreThanOrEqual, IsNull } from 'typeorm';
-import Decimal from 'decimal.js';
-import { inicioDelDia, finDelDia } from '../common/fechas';
-import { Operacion, TipoOperacion } from '../entities/operacion.entity';
-import { CrearOperacionDto } from '../dto/operaciones/crear-operacion.dto';
-import { ModificarOperacionDto } from '../dto/operaciones/modificar-operacion.dto';
-import { TiposCambioService } from './tipos-cambio.service';
-import { MovimientosCajaService } from './movimientos-caja.service';
-import { CorteCaja } from '../entities/corte-caja.entity';
-import { MONEDA_BILLETES, inventarioBilletes, validarBilletes, verificarDisponibles } from '../common/billetes';
-import { MXN, saldosEsperados } from '../common/saldos-caja';
+import { Decimal } from 'decimal.js';
+import { inicioDelDia, finDelDia } from '../common/fechas.js';
+import { Operacion, TipoOperacion } from '../entities/operacion.entity.js';
+import { CrearOperacionDto } from '../dto/operaciones/crear-operacion.dto.js';
+import { ModificarOperacionDto } from '../dto/operaciones/modificar-operacion.dto.js';
+import { TiposCambioService } from './tipos-cambio.service.js';
+import { MovimientosCajaService } from './movimientos-caja.service.js';
+import { CorteCaja } from '../entities/corte-caja.entity.js';
+import { MONEDA_BILLETES, inventarioBilletes, validarBilletes, verificarDisponibles } from '../common/billetes.js';
+import { MXN, saldosEsperados } from '../common/saldos-caja.js';
 
 /** Al corregir una operación, una diferencia mayor contra el precio vigente pide confirmación. */
 const DIFERENCIA_MAXIMA_PCT = 10;

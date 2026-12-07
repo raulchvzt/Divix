@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import { bearer, cerrarApp, crearApp, crearCajero, crearCliente, http, idMoneda, iniciarSesion } from './ayudas';
+import { bearer, cerrarApp, crearApp, crearCajero, crearCliente, http, idMoneda, iniciarSesion } from './ayudas.js';
 
 describe('Billetes de USD (e2e)', () => {
   let app: INestApplication;

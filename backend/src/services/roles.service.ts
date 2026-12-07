@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Rol } from '../entities/rol.entity';
-import { CrearRolDto } from '../dto/roles/crear-rol.dto';
-import { ActualizarRolDto } from '../dto/roles/actualizar-rol.dto';
+import { Rol } from '../entities/rol.entity.js';
+import { CrearRolDto } from '../dto/roles/crear-rol.dto.js';
+import { ActualizarRolDto } from '../dto/roles/actualizar-rol.dto.js';
 
 @Injectable()
 export class RolesService {

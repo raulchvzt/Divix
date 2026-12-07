@@ -7,7 +7,7 @@ import {
   totalBilletes,
   validarBilletes,
   verificarDisponibles,
-} from './billetes';
+} from './billetes.js';
 
 describe('billetes: utilidades básicas', () => {
   it('billetesVacios trae todas las denominaciones en cero', () => {

@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException, ConflictException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Moneda } from '../entities/moneda.entity';
-import { CrearMonedaDto } from '../dto/monedas/crear-moneda.dto';
-import { ActualizarMonedaDto } from '../dto/monedas/actualizar-moneda.dto';
+import { Moneda } from '../entities/moneda.entity.js';
+import { CrearMonedaDto } from '../dto/monedas/crear-moneda.dto.js';
+import { ActualizarMonedaDto } from '../dto/monedas/actualizar-moneda.dto.js';
 
 @Injectable()
 export class MonedasService {

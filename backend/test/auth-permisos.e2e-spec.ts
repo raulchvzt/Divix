@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import { bearer, cerrarApp, crearApp, CONTRASENA, http, iniciarSesion } from './ayudas';
+import { bearer, cerrarApp, crearApp, CONTRASENA, http, iniciarSesion } from './ayudas.js';
 
 describe('Login y permisos (e2e)', () => {
   let app: INestApplication;

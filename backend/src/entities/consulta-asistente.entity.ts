@@ -8,7 +8,7 @@ import {
   Index,
   type Relation,
 } from 'typeorm';
-import { Usuario } from './usuario.entity';
+import { Usuario } from './usuario.entity.js';
 
 export enum TipoConsulta {
   ADMINISTRATIVA = 'administrativa',
