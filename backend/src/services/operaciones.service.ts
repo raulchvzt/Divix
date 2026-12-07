@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between, MoreThanOrEqual, IsNull } from 'typeorm';
 import Decimal from 'decimal.js';
+import { inicioDelDia, finDelDia } from '../common/fechas';
 import { Operacion, TipoOperacion } from '../entities/operacion.entity';
 import { CrearOperacionDto } from '../dto/operaciones/crear-operacion.dto';
 import { ModificarOperacionDto } from '../dto/operaciones/modificar-operacion.dto';
@@ -276,10 +277,8 @@ export class OperacionesService {
 
   /** Totales del día en curso para un usuario, usados al cerrar el corte. */
   async resumenDia(idUsuario: number, fecha: Date = new Date()) {
-    const inicio = new Date(fecha);
-    inicio.setHours(0, 0, 0, 0);
-    const fin = new Date(fecha);
-    fin.setHours(23, 59, 59, 999);
+    const inicio = inicioDelDia(fecha);
+    const fin = finDelDia(fecha);
 
     const operaciones = await this.operacionesRepo.find({
       where: { usuario: { id: idUsuario }, fechaHora: Between(inicio, fin) },
