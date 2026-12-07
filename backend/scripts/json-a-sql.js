@@ -135,12 +135,12 @@ w("SET @cliente_general = (SELECT id_cliente FROM Clientes WHERE identificacion 
 filas('CortesCaja',
   ['id_corte', 'id_usuario', 'fecha_apertura', 'fecha_cierre', 'efectivo_inicial', 'efectivo_final', 'total_compras', 'total_ventas',
     'diferencia_caja', 'reserva_inicial', 'reserva_final', 'saldos_iniciales', 'saldos_finales', 'diferencias',
-    'billetes_iniciales', 'billetes_finales', 'diferencias_billetes', 'costos_finales'],
+    'billetes_iniciales', 'billetes_finales', 'diferencias_billetes', 'costos_finales', 'observaciones'],
   cortes,
   (c) => [c.id, c.usuarioId, fecha(c.fechaApertura), fecha(c.fechaCierre), num(c.efectivoInicial), num(c.efectivoFinal),
     num(c.totalCompras), num(c.totalVentas), num(c.diferenciaCaja), num(c.reservaInicial ?? 0), num(c.reservaFinal),
     json(c.saldosIniciales), json(c.saldosFinales), json(c.diferencias), json(c.billetesIniciales),
-    json(c.billetesFinales), json(c.diferenciasBilletes), json(c.costosFinales)]);
+    json(c.billetesFinales), json(c.diferenciasBilletes), json(c.costosFinales), texto(c.observaciones ?? null)]);
 
 filas('Operaciones',
   ['id_operacion', 'id_cliente', 'id_usuario', 'id_moneda', 'id_tipo_cambio', 'tipo_operacion', 'cantidad_divisa',

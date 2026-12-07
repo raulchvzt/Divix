@@ -1,4 +1,4 @@
-import { IsNumberString, IsObject, IsOptional } from 'class-validator';
+import { IsNumberString, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
 
 // Lo que el cajero CONTÓ. Las diferencias, totales y saldos esperados los
 // calcula el service; nunca se reciben del cliente.
@@ -21,4 +21,10 @@ export class CerrarCorteDto {
   @IsOptional()
   @IsObject()
   billetesFinales?: Record<string, number>;
+
+  /** Explicación del faltante o sobrante. Obligatoria si hay alguna diferencia (RN-09). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  observaciones?: string;
 }

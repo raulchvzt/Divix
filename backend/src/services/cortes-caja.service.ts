@@ -371,7 +371,18 @@ export class CortesCajaService {
     };
     for (const c of codigos) diferencias[c] = saldosFinales[c].minus(esperado.saldos[c] ?? 0);
 
+    // RN-09: si hay faltante o sobrante (al centavo) en cualquier moneda o en la
+    // caja fuerte, el cajero debe explicar qué pasó.
+    const observaciones = dto.observaciones?.trim() || null;
+    const hayDiferencia = Object.values(diferencias).some((d) => !d.toDecimalPlaces(2).isZero());
+    if (hayDiferencia && !observaciones) {
+      throw new BadRequestException(
+        'El corte tiene faltante o sobrante: escribe en Observaciones qué pasó antes de cerrar la caja.',
+      );
+    }
+
     corte.fechaCierre = new Date();
+    corte.observaciones = observaciones;
     corte.efectivoFinal = mxnContado.toFixed(4);
     corte.reservaFinal = reservaContada.toFixed(4);
     corte.saldosFinales = this.aTexto(saldosFinales);

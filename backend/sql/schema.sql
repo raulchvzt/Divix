@@ -132,6 +132,7 @@ CREATE TABLE IF NOT EXISTS CortesCaja (
     billetes_finales      JSON NULL,
     diferencias_billetes  JSON NULL,
     costos_finales        JSON NULL,                          -- costo promedio por divisa
+    observaciones         TEXT NULL,                          -- explicación de faltante/sobrante (obligatoria si hay diferencia)
     CONSTRAINT fk_cortescaja_usuario FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario),
     CONSTRAINT chk_cortescaja_iniciales CHECK (efectivo_inicial >= 0 AND reserva_inicial >= 0),
     INDEX idx_cortescaja_usuario_cierre (id_usuario, fecha_cierre),
