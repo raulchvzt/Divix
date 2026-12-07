@@ -1,8 +1,9 @@
-import { IsOptional, IsString, Length } from 'class-validator';
+import { IsOptional, IsString, Length, Matches } from 'class-validator';
 
 export class CrearMonedaDto {
+  // Código ISO 4217: exactamente 3 letras, sin números, símbolos ni espacios.
   @IsString()
-  @Length(3, 3)
+  @Matches(/^[A-Za-z]{3}$/, { message: 'El código debe tener exactamente 3 letras (por ejemplo USD)' })
   codigo: string; // USD, EUR...
 
   @IsString()
