@@ -68,6 +68,7 @@ export default function Caja() {
   const [billetes, setBilletes] = useState(cantidadesVacias)
   const [contado, setContado] = useState(vacio)
   const [reservaContada, setReservaContada] = useState('')
+  const [observaciones, setObservaciones] = useState('')
   const [corte, setCorte] = useState(false)
   const [modoConteo, setModoConteo] = useState('importe') // en el corte: capturar 'importe' USD o 'cantidad' de billetes
   const [reposicion, setReposicion] = useState('')
@@ -186,8 +187,22 @@ export default function Caja() {
     if (ok) setMovimiento({ ...movimiento, monto: '', concepto: '' })
   }
 
+  // RN-09: ¿el conteo capturado tiene faltante o sobrante (al centavo)?
+  function hayDiferenciaEnConteo() {
+    if (!caja) return false
+    const distinto = (contadoValor, esperado) => Math.abs(importe(contadoValor) - num(esperado)) >= 0.005
+    const otras = monedas.filter((m) => m !== 'USD').some((m) => (contado[m] ?? '') !== '' && distinto(contado[m], caja.saldos[m]))
+    const reserva = reservaContada !== '' && distinto(reservaContada, caja.reserva)
+    const usd = denominaciones.every((valor) => billetes[valor] !== '') && distinto(totalUSD(billetes), caja.saldos.USD)
+    return otras || reserva || usd
+  }
+
   async function cerrar(event) {
     event.preventDefault()
+    if (hayDiferenciaEnConteo() && !observaciones.trim()) {
+      setError('El corte tiene faltante o sobrante: escribe en Observaciones qué pasó.')
+      return
+    }
     const saldosFinales = Object.fromEntries(
       monedas
         .filter((m) => m !== 'MXN')
@@ -200,6 +215,7 @@ export default function Caja() {
           reservaFinal: String(importe(reservaContada)),
           saldosFinales,
           billetesFinales: conteoABilletes(billetes),
+          ...(observaciones.trim() ? { observaciones: observaciones.trim() } : {}),
         }),
       'Corte guardado. El efectivo contado será el fondo de la siguiente apertura.',
     )
@@ -256,7 +272,7 @@ export default function Caja() {
     <div>
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div><p className="text-sm text-slate-500">Operación / <span className="font-medium text-brand-600">Caja y cortes</span></p><h1 className="mt-2 text-2xl sm:text-[32px] font-bold tracking-tight">Caja y cortes</h1><p className="mt-1 text-sm text-slate-500">El cierre de un día es el fondo inicial del siguiente.</p></div>
-        {caja?.estado === 'abierta' && !corte && <button className={botonClase} onClick={() => { setCorte(true); setBilletes(cantidadesVacias()); setContado(vacio()); setReservaContada(''); setMensaje(''); setError('') }}>Realizar corte</button>}
+        {caja?.estado === 'abierta' && !corte && <button className={botonClase} onClick={() => { setCorte(true); setBilletes(cantidadesVacias()); setContado(vacio()); setReservaContada(''); setObservaciones(''); setMensaje(''); setError('') }}>Realizar corte</button>}
       </div>
       <p className="mb-5 rounded-xl border border-line bg-white px-4 py-3 text-sm text-slate-500">Los saldos esperados incluyen las compras y ventas que registraste en Ventanilla desde que abriste caja, más los movimientos de esta pantalla. Cada moneda conserva su propio saldo.</p>
       {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
@@ -303,7 +319,7 @@ export default function Caja() {
           )}
         </section>
 
-        {caja.estado === 'cerrada' && <section className="mb-6 rounded-2xl border border-line bg-white p-6"><h2 className="mb-3 flex items-center gap-2 font-bold"><Check size={20} className="text-brand-600" /> Corte guardado · {caja.fecha}</h2><p className="mb-4 text-sm text-slate-500">Estos saldos contados se conservarán para la siguiente apertura.</p>{ultimo.ganancia && <div className="mb-4 rounded-xl bg-brand-50 px-4 py-3"><p className="text-xs font-semibold text-brand-700">Ganancia del turno (costo promedio)</p><p className="text-2xl font-bold text-brand-700">{dinero(num(ultimo.ganancia.total))} <span className="text-sm font-semibold text-slate-500">MXN</span></p>{Object.keys(ultimo.ganancia.porDivisa ?? {}).length > 0 && <p className="mt-1 text-sm text-slate-600">{Object.entries(ultimo.ganancia.porDivisa).map(([moneda, monto]) => `${moneda}: ${dinero(num(monto))}`).join(' · ')}</p>}</div>}<div className="mb-5 flex flex-wrap gap-4 text-sm">{monedas.map((moneda) => <span key={moneda}>{moneda} {moneda === 'MXN' ? '(cajero)' : ''}: diferencia {dinero(num(ultimo.diferencias?.[moneda]))}</span>)}<span>Caja fuerte MXN: diferencia {dinero(num(ultimo.diferencias?.reserva))}</span>{describirDiferencias(ultimo.diferenciasBilletes) && <span className="w-full font-medium text-amber-700">Billetes USD: {describirDiferencias(ultimo.diferenciasBilletes)}</span>}</div><div className="flex flex-wrap gap-3"><button className={botonClase} onClick={abrirConUltimoCierre} disabled={enviando}>Abrir con el último cierre</button><button type="button" className="flex items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold hover:bg-slate-50" onClick={() => imprimirCorte(ultimo)}><Printer size={18} /> Imprimir corte (PDF)</button></div></section>}
+        {caja.estado === 'cerrada' && <section className="mb-6 rounded-2xl border border-line bg-white p-6"><h2 className="mb-3 flex items-center gap-2 font-bold"><Check size={20} className="text-brand-600" /> Corte guardado · {caja.fecha}</h2><p className="mb-4 text-sm text-slate-500">Estos saldos contados se conservarán para la siguiente apertura.</p>{ultimo.ganancia && <div className="mb-4 rounded-xl bg-brand-50 px-4 py-3"><p className="text-xs font-semibold text-brand-700">Ganancia del turno (costo promedio)</p><p className="text-2xl font-bold text-brand-700">{dinero(num(ultimo.ganancia.total))} <span className="text-sm font-semibold text-slate-500">MXN</span></p>{Object.keys(ultimo.ganancia.porDivisa ?? {}).length > 0 && <p className="mt-1 text-sm text-slate-600">{Object.entries(ultimo.ganancia.porDivisa).map(([moneda, monto]) => `${moneda}: ${dinero(num(monto))}`).join(' · ')}</p>}</div>}<div className="mb-5 flex flex-wrap gap-4 text-sm">{monedas.map((moneda) => <span key={moneda}>{moneda} {moneda === 'MXN' ? '(cajero)' : ''}: diferencia {dinero(num(ultimo.diferencias?.[moneda]))}</span>)}<span>Caja fuerte MXN: diferencia {dinero(num(ultimo.diferencias?.reserva))}</span>{describirDiferencias(ultimo.diferenciasBilletes) && <span className="w-full font-medium text-amber-700">Billetes USD: {describirDiferencias(ultimo.diferenciasBilletes)}</span>}</div>{ultimo.observaciones && <p className="mb-5 rounded-xl bg-slate-50 px-4 py-3 text-sm"><span className="font-semibold">Observaciones:</span> {ultimo.observaciones}</p>}<div className="flex flex-wrap gap-3"><button className={botonClase} onClick={abrirConUltimoCierre} disabled={enviando}>Abrir con el último cierre</button><button type="button" className="flex items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold hover:bg-slate-50" onClick={() => imprimirCorte(ultimo)}><Printer size={18} /> Imprimir corte (PDF)</button></div></section>}
 
         {caja.estado === 'abierta' && (corte ? <form onSubmit={cerrar} className="rounded-2xl border border-line bg-white p-6"><h2 className="text-lg font-bold">Conteo de cierre</h2><p className="mt-1 mb-6 text-sm text-slate-500">Cuenta el efectivo real. Diferencia positiva: sobrante; negativa: faltante. Los campos vacíos no se consideran cero.</p><div className="grid gap-8 lg:grid-cols-2"><div className="space-y-4">
           {[...monedas.filter((moneda) => moneda !== 'USD'), 'reserva'].map((moneda) => {
@@ -312,7 +328,19 @@ export default function Caja() {
             const esperado = esReserva ? caja.reserva : caja.saldos[moneda]
             return <label key={moneda} className="block text-sm font-medium">{esReserva ? 'Caja fuerte · MXN' : moneda === 'MXN' ? 'Cajero · MXN' : moneda}<InputNumero className={`${inputClase} mt-2`} min="0" required value={valor} onChange={(event) => esReserva ? setReservaContada(event.target.value) : setContado({ ...contado, [moneda]: event.target.value })} /><span className="mt-1 block text-xs text-slate-500">Esperado: {dinero(esperado)}{valor !== '' && ` · Diferencia: ${dinero(importe(valor) - esperado)}`}</span></label>
           })}
-        </div><div><h3 className="mb-3 font-semibold">Conteo de dólares</h3>{conteoUSD(disponiblesUSD, true)}<p className="text-sm text-slate-500">Esperado: {dinero(caja.saldos.USD)}{denominaciones.every((valor) => billetes[valor] !== '') && ` · Diferencia: ${dinero(totalUSD(billetes) - caja.saldos.USD)}`}</p></div></div><div className="mt-6 flex gap-3"><button type="submit" disabled={enviando} className={botonClase}>Confirmar y cerrar caja</button><button type="button" className="rounded-xl border border-line px-5 py-3 text-sm font-semibold" onClick={() => setCorte(false)}>Cancelar</button></div></form> : <div className="mb-6 grid items-start gap-5 lg:grid-cols-2">
+        </div><div><h3 className="mb-3 font-semibold">Conteo de dólares</h3>{conteoUSD(disponiblesUSD, true)}<p className="text-sm text-slate-500">Esperado: {dinero(caja.saldos.USD)}{denominaciones.every((valor) => billetes[valor] !== '') && ` · Diferencia: ${dinero(totalUSD(billetes) - caja.saldos.USD)}`}</p></div></div>
+        <label className="mt-6 block text-sm font-medium">
+          Observaciones{hayDiferenciaEnConteo() ? <span className="ml-1 text-red-600">* obligatorias: hay faltante o sobrante</span> : <span className="ml-1 font-normal text-slate-400">(opcional)</span>}
+          <textarea
+            className={`${inputClase} mt-2 min-h-[80px]`}
+            maxLength={500}
+            required={hayDiferenciaEnConteo()}
+            value={observaciones}
+            onChange={(event) => setObservaciones(event.target.value)}
+            placeholder="Ej. Faltan $100 MXN: se entregó cambio de más a un cliente."
+          />
+        </label>
+        <div className="mt-6 flex gap-3"><button type="submit" disabled={enviando} className={botonClase}>Confirmar y cerrar caja</button><button type="button" className="rounded-xl border border-line px-5 py-3 text-sm font-semibold" onClick={() => setCorte(false)}>Cancelar</button></div></form> : <div className="mb-6 grid items-start gap-5 lg:grid-cols-2">
           <form onSubmit={reponer} className="rounded-2xl border border-line bg-white p-6"><h2 className="font-bold">Reposición al cajero</h2><p className="mt-1 mb-4 text-sm text-slate-500">Traslada pesos de la caja fuerte al cajero. No modifica el total.</p><label className="block text-sm font-medium">Importe MXN<InputNumero className={`${inputClase} mt-2`} min="0.01" required value={reposicion} onChange={(event) => setReposicion(event.target.value)} /></label><button type="submit" disabled={enviando} className={`${botonClase} mt-4`}>Registrar reposición</button></form>
           <form onSubmit={registrar} className="rounded-2xl border border-line bg-white p-6"><h2 className="mb-4 font-bold">Entrada o salida de efectivo</h2><div className="grid grid-cols-2 gap-3"><label className="text-sm">Moneda<select className={`${inputClase} mt-2`} value={movimiento.moneda} onChange={(event) => setMovimiento({ ...movimiento, moneda: event.target.value })}>{monedas.map((moneda) => <option key={moneda}>{moneda}</option>)}</select></label><label className="text-sm">Movimiento<select className={`${inputClase} mt-2`} value={movimiento.tipo} onChange={(event) => setMovimiento({ ...movimiento, tipo: event.target.value })}><option value="entrada">Entrada</option><option value="salida">Salida</option></select></label><label className="text-sm">Importe<InputNumero className={`${inputClase} mt-2`} decimales={movimientoUsd ? 0 : 2} min={movimientoUsd ? '1' : '0.01'} required value={movimiento.monto} onChange={(event) => setMovimiento({ ...movimiento, monto: event.target.value })} /></label><label className="text-sm">Concepto<input className={`${inputClase} mt-2`} required maxLength="120" value={movimiento.concepto} onChange={(event) => setMovimiento({ ...movimiento, concepto: event.target.value })} /></label></div>
           {movimientoUsd && Number(movimiento.monto) > 0 && <div className="mt-4"><SelectorBilletes monto={movimiento.monto} modo={modoMovimiento} disponibles={disponiblesUSD} value={billetesMovimiento} onChange={setBilletesMovimiento} /></div>}<p className="mt-3 text-xs text-slate-500">Los movimientos MXN afectan la caja del cajero. Las compras y ventas de Ventanilla ya se reflejan solas; usa esto para otros movimientos de efectivo.</p><button type="submit" disabled={enviando} className={`${botonClase} mt-4`}>Guardar movimiento</button></form>

@@ -82,6 +82,8 @@ function html(corte, negocio, cajero) {
   ${billetes ? `<h2>Billetes de USD contados</h2>
   <table><thead><tr><th>Billete</th><th>Cantidad</th><th>Importe</th><th>Diferencia</th></tr></thead><tbody>${billetes}</tbody></table>` : ''}
 
+  ${corte.observaciones ? `<h2>Observaciones</h2><p>${esc(corte.observaciones)}</p>` : ''}
+
   <div class="firma"><div>Entrega (cajero)</div><div>Recibe</div></div>
 </body></html>`
 }

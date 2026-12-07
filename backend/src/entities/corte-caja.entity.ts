@@ -74,6 +74,10 @@ export class CorteCaja {
   @Column({ name: 'diferencias_billetes', type: 'json', nullable: true })
   diferenciasBilletes: Record<string, number> | null;
 
+  // Explicación del cajero cuando el corte cierra con faltante o sobrante (RN-09).
+  @Column({ type: 'text', nullable: true })
+  observaciones: string | null;
+
   // Costo promedio ponderado por divisa al cerrar { USD: '17.4000', ... }.
   // Es el costo con el que arranca el siguiente corte.
   @Column({ name: 'costos_finales', type: 'json', nullable: true })
