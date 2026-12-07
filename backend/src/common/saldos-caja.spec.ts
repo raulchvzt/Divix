@@ -1,4 +1,4 @@
-import { saldosEsperados } from './saldos-caja';
+import { saldosEsperados } from './saldos-caja.js';
 
 // Atajos para armar datos de prueba sin repetir texto.
 const op = (

@@ -8,14 +8,14 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
-import { CortesCajaService } from '../../services/cortes-caja.service';
-import { AbrirCorteDto } from '../../dto/cortes-caja/abrir-corte.dto';
-import { CrearMovimientoCajaDto } from '../../dto/movimientos-caja/crear-movimiento-caja.dto';
-import { CerrarCorteDto } from '../../dto/cortes-caja/cerrar-corte.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { CortesCajaService } from '../../services/cortes-caja.service.js';
+import { AbrirCorteDto } from '../../dto/cortes-caja/abrir-corte.dto.js';
+import { CrearMovimientoCajaDto } from '../../dto/movimientos-caja/crear-movimiento-caja.dto.js';
+import { CerrarCorteDto } from '../../dto/cortes-caja/cerrar-corte.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('cortes-caja')

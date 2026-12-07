@@ -9,9 +9,9 @@ import {
   Index,
   type Relation,
 } from 'typeorm';
-import { Moneda } from './moneda.entity';
-import { Usuario } from './usuario.entity';
-import { Operacion } from './operacion.entity';
+import { Moneda } from './moneda.entity.js';
+import { Usuario } from './usuario.entity.js';
+import { Operacion } from './operacion.entity.js';
 
 // Histórico: cada cambio de tipo de cambio es un INSERT nuevo, nunca un UPDATE.
 @Entity('TiposCambio')

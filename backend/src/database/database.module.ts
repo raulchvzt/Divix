@@ -4,8 +4,8 @@ import 'dotenv/config';
 import { DynamicModule, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule, getRepositoryToken } from '@nestjs/typeorm';
-import { JsonRepository } from './json/json-repository';
-import { JsonSeedService } from './json/json-seed.service';
+import { JsonRepository } from './json/json-repository.js';
+import { JsonSeedService } from './json/json-seed.service.js';
 
 /** DB_DRIVER=json -> base temporal en archivos JSON. Cualquier otro valor -> MySQL. */
 export const usarJson = (): boolean => (process.env.DB_DRIVER ?? 'mysql').toLowerCase() === 'json';

@@ -1,5 +1,5 @@
 import { IsEnum, IsNumberString, IsObject, IsOptional, IsString, Length, MaxLength } from 'class-validator';
-import { TipoMovimiento } from '../../entities/movimiento-caja.entity';
+import { TipoMovimiento } from '../../entities/movimiento-caja.entity.js';
 
 export class CrearMovimientoCajaDto {
   @IsEnum(TipoMovimiento)

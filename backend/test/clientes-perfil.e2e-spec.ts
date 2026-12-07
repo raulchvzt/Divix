@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common';
-import { bearer, cerrarApp, crearApp, crearCliente, http, iniciarSesion } from './ayudas';
+import { bearer, cerrarApp, crearApp, crearCliente, http, iniciarSesion } from './ayudas.js';
 
 // Imagen mínima válida en formato data URL (1×1 píxel PNG)
 const FOTO =

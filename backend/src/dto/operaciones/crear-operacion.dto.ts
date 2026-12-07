@@ -1,5 +1,5 @@
 import { IsInt, IsEnum, IsNumberString, IsObject, IsOptional } from 'class-validator';
-import { TipoOperacion } from '../../entities/operacion.entity';
+import { TipoOperacion } from '../../entities/operacion.entity.js';
 
 // Nota de seguridad: este DTO NO incluye tipoCambioAplicado ni
 // importeTotal. Esos valores el service los calcula internamente

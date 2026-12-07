@@ -5,7 +5,7 @@ import {
   CreateDateColumn,
   OneToMany,
 } from 'typeorm';
-import { Usuario } from './usuario.entity';
+import { Usuario } from './usuario.entity.js';
 
 @Entity('Roles')
 export class Rol {

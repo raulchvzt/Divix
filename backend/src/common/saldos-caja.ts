@@ -1,6 +1,6 @@
-import Decimal from 'decimal.js';
-import { TipoOperacion } from '../entities/operacion.entity';
-import { TipoMovimiento } from '../entities/movimiento-caja.entity';
+import { Decimal } from 'decimal.js';
+import { TipoOperacion } from '../entities/operacion.entity.js';
+import { TipoMovimiento } from '../entities/movimiento-caja.entity.js';
 
 /**
  * Saldos que DEBERÍA tener una caja abierta: lo inicial ± cada operación y

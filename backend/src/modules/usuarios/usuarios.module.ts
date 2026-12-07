@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from '../../database/database.module';
-import { Usuario } from '../../entities/usuario.entity';
-import { UsuariosService } from '../../services/usuarios.service';
-import { UsuariosController } from './usuarios.controller';
+import { DatabaseModule } from '../../database/database.module.js';
+import { Usuario } from '../../entities/usuario.entity.js';
+import { UsuariosService } from '../../services/usuarios.service.js';
+import { UsuariosController } from './usuarios.controller.js';
 
 @Module({
   imports: [DatabaseModule.forFeature([Usuario])],

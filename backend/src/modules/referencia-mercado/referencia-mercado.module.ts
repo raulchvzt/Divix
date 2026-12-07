@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { ReferenciaMercadoService } from '../../services/referencia-mercado.service';
-import { ReferenciaMercadoController } from './referencia-mercado.controller';
-import { TiposCambioModule } from '../tipos-cambio/tipos-cambio.module';
+import { ReferenciaMercadoService } from '../../services/referencia-mercado.service.js';
+import { ReferenciaMercadoController } from './referencia-mercado.controller.js';
+import { TiposCambioModule } from '../tipos-cambio/tipos-cambio.module.js';
 
 @Module({
   imports: [TiposCambioModule],

@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Like, Repository } from 'typeorm';
-import { Cliente } from '../entities/cliente.entity';
-import { Operacion } from '../entities/operacion.entity';
-import { CrearClienteDto } from '../dto/clientes/crear-cliente.dto';
-import { ActualizarClienteDto } from '../dto/clientes/actualizar-cliente.dto';
+import { Cliente } from '../entities/cliente.entity.js';
+import { Operacion } from '../entities/operacion.entity.js';
+import { CrearClienteDto } from '../dto/clientes/crear-cliente.dto.js';
+import { ActualizarClienteDto } from '../dto/clientes/actualizar-cliente.dto.js';
 
 @Injectable()
 export class ClientesService {

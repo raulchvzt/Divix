@@ -10,15 +10,15 @@ import {
   ParseIntPipe,
   BadRequestException,
 } from '@nestjs/common';
-import { UsuariosService } from '../../services/usuarios.service';
-import { CrearUsuarioDto } from '../../dto/usuarios/crear-usuario.dto';
-import { ActualizarUsuarioDto } from '../../dto/usuarios/actualizar-usuario.dto';
-import { CambiarPasswordDto } from '../../dto/usuarios/cambiar-password.dto';
-import { ActualizarPerfilDto } from '../../dto/usuarios/actualizar-perfil.dto';
-import { AuthGuard } from '../../common/guards/auth.guard';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { UsuariosService } from '../../services/usuarios.service.js';
+import { CrearUsuarioDto } from '../../dto/usuarios/crear-usuario.dto.js';
+import { ActualizarUsuarioDto } from '../../dto/usuarios/actualizar-usuario.dto.js';
+import { CambiarPasswordDto } from '../../dto/usuarios/cambiar-password.dto.js';
+import { ActualizarPerfilDto } from '../../dto/usuarios/actualizar-perfil.dto.js';
+import { AuthGuard } from '../../common/guards/auth.guard.js';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('usuarios')

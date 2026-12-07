@@ -1,6 +1,6 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
-import Decimal from 'decimal.js';
-import { TiposCambioService } from './tipos-cambio.service';
+import { Decimal } from 'decimal.js';
+import { TiposCambioService } from './tipos-cambio.service.js';
 
 /**
  * Tipo de cambio de REFERENCIA del mercado, para comparar contra los precios

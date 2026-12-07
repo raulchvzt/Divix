@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { inicioDelDia, finDelDia, inicioDeHaceDias } from '../common/fechas';
+import { inicioDelDia, finDelDia, inicioDeHaceDias } from '../common/fechas.js';
 import {
   HttpException,
   Injectable,
@@ -9,14 +9,14 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThanOrEqual, Repository } from 'typeorm';
-import Decimal from 'decimal.js';
+import { Decimal } from 'decimal.js';
 import Anthropic from '@anthropic-ai/sdk';
-import { ConsultaAsistente, TipoConsulta } from '../entities/consulta-asistente.entity';
-import { TipoOperacion } from '../entities/operacion.entity';
-import { ConsultarAsistenteDto } from '../dto/asistente-ia/consultar-asistente.dto';
-import { TiposCambioService } from './tipos-cambio.service';
-import { OperacionesService } from './operaciones.service';
-import { CortesCajaService } from './cortes-caja.service';
+import { ConsultaAsistente, TipoConsulta } from '../entities/consulta-asistente.entity.js';
+import { TipoOperacion } from '../entities/operacion.entity.js';
+import { ConsultarAsistenteDto } from '../dto/asistente-ia/consultar-asistente.dto.js';
+import { TiposCambioService } from './tipos-cambio.service.js';
+import { OperacionesService } from './operaciones.service.js';
+import { CortesCajaService } from './cortes-caja.service.js';
 
 const DIAS_RESUMEN = 7;
 const TURNOS_MEMORIA = 6; // pares pregunta/respuesta que recuerda el asistente

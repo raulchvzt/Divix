@@ -1,12 +1,12 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
-import { Rol } from '../../entities/rol.entity';
-import { Usuario } from '../../entities/usuario.entity';
-import { Moneda } from '../../entities/moneda.entity';
-import { TipoCambio } from '../../entities/tipo-cambio.entity';
-import { JsonRepository } from './json-repository';
-import { directorioDatos } from './json-tabla';
-import { sembrarOperacionesDemo } from './json-demo';
+import { Rol } from '../../entities/rol.entity.js';
+import { Usuario } from '../../entities/usuario.entity.js';
+import { Moneda } from '../../entities/moneda.entity.js';
+import { TipoCambio } from '../../entities/tipo-cambio.entity.js';
+import { JsonRepository } from './json-repository.js';
+import { directorioDatos } from './json-tabla.js';
+import { sembrarOperacionesDemo } from './json-demo.js';
 
 /**
  * Llena la base JSON con datos mínimos la primera vez que arranca el

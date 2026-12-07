@@ -1,5 +1,5 @@
 import { FindOperator, getMetadataArgsStorage } from 'typeorm';
-import { JsonTabla, Registro, tablaJson } from './json-tabla';
+import { JsonTabla, Registro, tablaJson } from './json-tabla.js';
 
 type Entidad = Function;
 

@@ -1,19 +1,19 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { DatabaseModule } from './database/database.module';
-import { AuthModule } from './modules/auth/auth.module';
-import { UsuariosModule } from './modules/usuarios/usuarios.module';
-import { RolesModule } from './modules/roles/roles.module';
-import { ClientesModule } from './modules/clientes/clientes.module';
-import { MonedasModule } from './modules/monedas/monedas.module';
-import { TiposCambioModule } from './modules/tipos-cambio/tipos-cambio.module';
-import { OperacionesModule } from './modules/operaciones/operaciones.module';
-import { MovimientosCajaModule } from './modules/movimientos-caja/movimientos-caja.module';
-import { CortesCajaModule } from './modules/cortes-caja/cortes-caja.module';
-import { AsistenteIaModule } from './modules/asistente-ia/asistente-ia.module';
-import { NegocioModule } from './modules/negocio/negocio.module';
-import { ReferenciaMercadoModule } from './modules/referencia-mercado/referencia-mercado.module';
-import { PronosticoDemandaModule } from './modules/pronostico-demanda/pronostico-demanda.module';
+import { DatabaseModule } from './database/database.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { UsuariosModule } from './modules/usuarios/usuarios.module.js';
+import { RolesModule } from './modules/roles/roles.module.js';
+import { ClientesModule } from './modules/clientes/clientes.module.js';
+import { MonedasModule } from './modules/monedas/monedas.module.js';
+import { TiposCambioModule } from './modules/tipos-cambio/tipos-cambio.module.js';
+import { OperacionesModule } from './modules/operaciones/operaciones.module.js';
+import { MovimientosCajaModule } from './modules/movimientos-caja/movimientos-caja.module.js';
+import { CortesCajaModule } from './modules/cortes-caja/cortes-caja.module.js';
+import { AsistenteIaModule } from './modules/asistente-ia/asistente-ia.module.js';
+import { NegocioModule } from './modules/negocio/negocio.module.js';
+import { ReferenciaMercadoModule } from './modules/referencia-mercado/referencia-mercado.module.js';
+import { PronosticoDemandaModule } from './modules/pronostico-demanda/pronostico-demanda.module.js';
 
 @Module({
   imports: [

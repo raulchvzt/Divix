@@ -8,10 +8,10 @@ import {
   Index,
   type Relation,
 } from 'typeorm';
-import { Cliente } from './cliente.entity';
-import { Usuario } from './usuario.entity';
-import { Moneda } from './moneda.entity';
-import { TipoCambio } from './tipo-cambio.entity';
+import { Cliente } from './cliente.entity.js';
+import { Usuario } from './usuario.entity.js';
+import { Moneda } from './moneda.entity.js';
+import { TipoCambio } from './tipo-cambio.entity.js';
 
 export enum TipoOperacion {
   COMPRA = 'compra',

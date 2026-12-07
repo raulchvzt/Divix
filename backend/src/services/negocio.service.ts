@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { ConfiguracionNegocio } from '../entities/configuracion-negocio.entity';
-import { ActualizarNegocioDto } from '../dto/negocio/actualizar-negocio.dto';
+import { ConfiguracionNegocio } from '../entities/configuracion-negocio.entity.js';
+import { ActualizarNegocioDto } from '../dto/negocio/actualizar-negocio.dto.js';
 
 @Injectable()
 export class NegocioService {

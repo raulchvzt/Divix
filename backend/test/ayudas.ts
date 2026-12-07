@@ -4,8 +4,8 @@ import { resolve, sep } from 'path';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { AppModule } from '../src/app.module';
-import { configurarApp } from '../src/configurar-app';
+import { AppModule } from '../src/app.module.js';
+import { configurarApp } from '../src/configurar-app.js';
 
 export const CONTRASENA = process.env.SEED_PASSWORD as string;
 

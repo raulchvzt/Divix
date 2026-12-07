@@ -1,9 +1,9 @@
 import { Global, Module } from '@nestjs/common';
-import { DatabaseModule } from '../../database/database.module';
+import { DatabaseModule } from '../../database/database.module.js';
 import { JwtModule } from '@nestjs/jwt';
-import { Usuario } from '../../entities/usuario.entity';
-import { AuthService } from '../../services/auth.service';
-import { AuthController } from './auth.controller';
+import { Usuario } from '../../entities/usuario.entity.js';
+import { AuthService } from '../../services/auth.service.js';
+import { AuthController } from './auth.controller.js';
 
 // @Global() porque AuthGuard (usado en TODOS los módulos) depende de
 // JwtService para verificar el token. Sin esto, cada módulo tendría
