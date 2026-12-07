@@ -4,6 +4,9 @@ import 'dotenv/config';
 import { DynamicModule, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule, getRepositoryToken } from '@nestjs/typeorm';
+// Se importa mysql2 de forma explícita: TypeORM lo carga dinámicamente y Vercel
+// no lo incluiría en la función (DriverPackageNotInstalledError).
+import mysql2 from 'mysql2';
 import { JsonRepository } from './json/json-repository.js';
 import { JsonSeedService } from './json/json-seed.service.js';
 
@@ -28,6 +31,7 @@ export class DatabaseModule {
           inject: [ConfigService],
           useFactory: (config: ConfigService) => ({
             type: 'mysql' as const,
+            driver: mysql2,
             host: config.get<string>('DB_HOST', 'localhost'),
             port: parseInt(config.get<string>('DB_PORT', '3306'), 10),
             username: config.get<string>('DB_USER'),
