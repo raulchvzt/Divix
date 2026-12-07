@@ -10,7 +10,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThanOrEqual, Repository } from 'typeorm';
 import { Decimal } from 'decimal.js';
-import Anthropic from '@anthropic-ai/sdk';
+import { Anthropic } from '@anthropic-ai/sdk';
 import { ConsultaAsistente, TipoConsulta } from '../entities/consulta-asistente.entity.js';
 import { TipoOperacion } from '../entities/operacion.entity.js';
 import { ConsultarAsistenteDto } from '../dto/asistente-ia/consultar-asistente.dto.js';
