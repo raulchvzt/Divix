@@ -33,6 +33,19 @@ export class DatabaseModule {
             username: config.get<string>('DB_USER'),
             password: config.get<string>('DB_PASSWORD'),
             database: config.get<string>('DB_NAME', 'divix'),
+            // Bases en la nube (TiDB Cloud, Aiven, etc.) piden conexión cifrada: DB_SSL=true.
+            // DB_SSL_CA solo si el proveedor da su propio certificado (pegado en una línea con \n).
+            ...(config.get<string>('DB_SSL') === 'true'
+              ? {
+                  ssl: {
+                    minVersion: 'TLSv1.2',
+                    rejectUnauthorized: true,
+                    ...(config.get<string>('DB_SSL_CA')
+                      ? { ca: config.get<string>('DB_SSL_CA')!.replace(/\\n/g, '\n') }
+                      : {}),
+                  },
+                }
+              : {}),
             // Registra automáticamente las entidades declaradas con forFeature()
             autoLoadEntities: true,
             // false: el esquema lo controla el script SQL, no TypeORM.

@@ -1,4 +1,5 @@
 import { randomUUID } from 'crypto';
+import { inicioDelDia, finDelDia, inicioDeHaceDias } from '../common/fechas';
 import {
   HttpException,
   Injectable,
@@ -114,8 +115,7 @@ export class AsistenteIaService {
     if (this.enCurso.has(idUsuario)) {
       throw new HttpException('Espera a que termine tu consulta anterior.', 429);
     }
-    const inicioDia = new Date();
-    inicioDia.setHours(0, 0, 0, 0);
+    const inicioDia = inicioDelDia();
     const deHoy = await this.consultasRepo.find({
       where: { usuario: { id: idUsuario }, fechaHora: MoreThanOrEqual(inicioDia) },
     });
@@ -147,11 +147,8 @@ export class AsistenteIaService {
       venta: t.tipoCambioVenta,
     }));
 
-    const inicio = new Date();
-    inicio.setHours(0, 0, 0, 0);
-    inicio.setDate(inicio.getDate() - (DIAS_RESUMEN - 1));
-    const fin = new Date();
-    fin.setHours(23, 59, 59, 999);
+    const inicio = inicioDeHaceDias(DIAS_RESUMEN - 1);
+    const fin = finDelDia();
 
     const operaciones = await this.operacionesService.listar({
       fechaInicio: inicio,
